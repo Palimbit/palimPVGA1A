@@ -1,0 +1,27 @@
+{
+  "schema": "palimbit-component-validation-v1",
+  "date": "2026-11-28",
+  "commit_before": "7d3b81cb582ff07bd884ce913f65e1e7eed15f90",
+  "scope": "Simulation only (Verilator 5.050; Icarus for test_monitor_sense); no fit, timing or physical-board claim",
+  "change_record": "verification/external-dot-enable-20261128.json",
+  "runs": {
+    "tools/test_external_dot.py": "PASS external dot enable: regression with dot_ce from the internal rates, every edge, 2 of 3 and 7 of 8; default build ignores dot_ce",
+    "tools/test_options.py (options job with EXTERNAL_DOT_ENABLE=1)": "PASS option qualification: baseline, rename, neutral, control, registers, options",
+    "tools/test_options.py --jobs reference --reference-dir <7d3b81c rtl/profile256> (every output, every clock, default build)": "PASS option qualification: reference",
+    "tools/test_pixel_hold.py": "PASS pixel-period hold: 5 checks pass on the current sources; on 736acae the 4 corrected checks fail and the 1 control checks pass",
+    "tools/test_crt05_wrap.py": "PASS CRT05 retrace: 129 checks pass on the current sources; on 9aa6fa8 the 64 corrected checks fail and the 65 control checks pass",
+    "tools/test_datasheet_corrections.py --capacities": "PASS datasheet corrections: 23 checks pass on the current sources; on fc95b9b the 11 corrected checks fail and the 12 control checks pass",
+    "tools/test_profile.py": "PASS PVGA1A 256 KiB native-BRAM regression",
+    "tools/test_monitor_sense.py": "PASS monitor RGB/monochrome/unloaded vectors, negative control and both wrappers",
+    "tools/test_memory_profiles.py": "PASS capacity regression",
+    "tools/check_profile.py": "PASS"
+  },
+  "external_dot_runs": {
+    "tick": "25 frames",
+    "every": "25 frames",
+    "gaps (2 of 3)": "25 frames",
+    "random (7 of 8)": "25 frames",
+    "ignored (default build, lockstep)": "25 frames, 28396582 cycles equal"
+  },
+  "lint": "verilator --lint-only -Wall, profile256 and monitor tops, default and EXTERNAL_DOT_ENABLE=1: no new warning"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-11-28",
+  "previous_commit": "7d3b81cb582ff07bd884ce913f65e1e7eed15f90",
+  "files": [
+    {
+      "path": "rtl/profile256/palim_pvga1a_video.v",
+      "before_sha256": "91df75c0dbc1b14c8666967d370680d7804a7e4ec98602af3a6fc6e3f68c3211",
+      "after_sha256": "8392ffaf4e17a68b2ca6f44288a931038b1ba615c64e1690d6b25d50fa2a2bff"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_video.v",
+      "before_sha256": "67dadc7a38eb0229b0257ba74dc34328e217d53edf7c09aedcd48807e7457241",
+      "after_sha256": "6a5981fa815063197f0f725d5c528a5af4a4a5e7b5eaa2da8c6c077ffa336eff"
+    },
+    {
+      "path": "rtl/monitor/palim_pvga1a_video.v",
+      "before_sha256": "27a48a7ddcbf7e40097d6b024b650e0ef75e62c3ef628cae2a8c6ada8fa2b04e",
+      "after_sha256": "4bf64be1365cf1ba14f0bb965e4fd782b37c3fd10664f5e9164bfd505cefcc88"
+    },
+    {
+      "path": "rtl/monitor/palim_pvga1a_video_scalable.v",
+      "before_sha256": "b19cd3fc02e6bd8a308b4c3c535041ec52c6c0d22849ce341196762b953f87c5",
+      "after_sha256": "b975a631d37f15e1b07754b1c5c37a8230bc63269e779924278421918f704885"
+    },
+    {
+      "path": "tests/palim_pvga1a_video_tb.sv",
+      "before_sha256": "24c753834ac7c786160eb60ed0299c1d7b26c07d020de5446d13693637cdca13",
+      "after_sha256": "a2ef0bb9c2cf1c1638a37305ab8d613b48762a3ae77ecab7e64dcb37c5d1b967"
+    },
+    {
+      "path": "tests/datasheet_corrections_tb.sv",
+      "before_sha256": "8339efa30c751c1e2028292e76604c1dbe808b6c1604a3aa4fbe09173247455a",
+      "after_sha256": "85a22bf3c623e7af4f42513290d86f81345b39ba1f183c8d4334adccf4943194"
+    },
+    {
+      "path": "tools/test_options.py",
+      "before_sha256": "38f684aa730e376ef2307ee07a358022b73a48bb7661691387ba21c3f735bac6",
+      "after_sha256": "206768a19a6d11689f130de1382997f7fa1d498b55a161d595df9bbb73868392"
+    }
+  ],
+  "added_files": [
+    {
+      "path": "tools/test_external_dot.py",
+      "sha256": "6bfefe6f6c51a29f7e1ec051419ee96668978e4004df8a6c562eebef7175eb3a"
+    }
+  ]
+}

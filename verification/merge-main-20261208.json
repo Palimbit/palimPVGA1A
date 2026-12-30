@@ -1,0 +1,56 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-12-08",
+  "previous_commit": "9cbb3e325b2c4d4fa2762b939fdb8c87f7da4d1e",
+  "summary": "Merge of fix/pr0-window-relative (PR1 addressing-only capacity sources, video_font, PR0A/PR0B window-relative) into main. The scalable video top carries both the main ports (crt_irq, scan_config) and video_font, and passes PR1_ADDRESSING_ONLY to the colour host. Benches instantiating the video top with .* declare the ports of both lines; addressing_only_capacity_tb ties the main inputs (dot_ce=0, monitor_detect=0). Simulation only (Verilator 5.050). tools/test_memory_profiles.py no longer adds a video_font declaration to its copy of the regression bench, which now declares it.",
+  "files": [
+    {
+      "path": "tests/palim_pvga1a_video_tb.sv",
+      "before_sha256": "d2c501540b82f9210ed6bd832f1b8523881eec9832d8e22dc6ecb8d7bb2367b0",
+      "after_sha256": "47ccb33e2cd4e19c48035f98476ef793c17d5ab6725851a635db4451aa49e48d"
+    },
+    {
+      "path": "tests/crt_interrupt_tb.sv",
+      "before_sha256": "3d797a923f42af5a13a60fe2826039eb97de14659d72d815f05905bd6ee1f7cb",
+      "after_sha256": "faa6f5b0051ecdca99e3ef4a8a23555e5768c0ec4b2e62675d41c2ae2d3ab114"
+    },
+    {
+      "path": "tests/datasheet_corrections_tb.sv",
+      "before_sha256": "5a5c9e959ee39be8f09b550ec858e20c9e197412696ffd26c3ed2adf2fac4043",
+      "after_sha256": "255e33c9f555cefc28141ed84844091c67a08a12640402a37c9470a32f2055c1"
+    },
+    {
+      "path": "tests/monitor_detect_tb.sv",
+      "before_sha256": "3dfe52a4ce1d2aebdc5385b3bb066c67bdd8843d50150ae45c400bc6c49b7e1f",
+      "after_sha256": "c8a758a9967f855d0067aa870dc1dd70c1c940e6ead50b23b8cd15e4b74ceed5"
+    },
+    {
+      "path": "tests/status_registers_tb.sv",
+      "before_sha256": "0aeba062b112a02bf5b1830ad5ea71160cf69609f16b015f5accd368fe47e93f",
+      "after_sha256": "804d572912b01419beaf2d91faa45bd9330f9e38478e04fb62f22e463b486dd4"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_video.v",
+      "before_sha256": "151dd442618e01a0487bc18505f58fe358398550c63f0250b1c8a36f8a2966ea",
+      "after_sha256": "cc3677d58f136dea79de196f48f8629852f00e4de6f58ff15358c5701e897ed4"
+    }
+  ],
+  "added_files": [],
+  "results": {
+    "tools/check_profile.py": "pass",
+    "tools/check_capacity_elaboration.py": "pass",
+    "tools/test_memory_profiles.py": "pass (memory, video, transport at 256/512/1024 KiB; text at 512/1024 KiB)",
+    "tools/test_addressing_only_capacity.py": "pass",
+    "tools/test_profile.py": "pass",
+    "tools/test_options.py": "pass",
+    "tools/test_datasheet_corrections.py": "pass",
+    "tools/test_crt_interrupt.py": "pass",
+    "tools/test_crt05_wrap.py": "pass (129 checks; run with PYTHON3 and VERILATOR_ROOT passed to make as POSIX paths on the Windows host)",
+    "tools/test_external_dot.py": "pass",
+    "tools/test_monitor_detect.py": "pass",
+    "tools/test_pixel_hold.py": "pass",
+    "tools/test_scan_config.py": "pass",
+    "tools/test_status_registers.py": "pass",
+    "not_run": "tools/test_monitor_sense.py (needs Icarus)"
+  }
+}

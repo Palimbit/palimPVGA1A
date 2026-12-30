@@ -1,0 +1,119 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-12-22",
+  "previous_commit": "8280eb9ef9a562f46ce47e32292df52f6ac7ecf1",
+  "summary": "New option COMPACT_HOST (default 0, no change of the default logic) on palim_pvga1a_video, both tops: the data registers of the CRT controller, sequencer, graphics, extension and attribute controllers and Miscellaneous Output are read back from 256 spare words of the palette memory through the CPU port of the RAMDAC model, and the configuration sequencer takes a change of the display format from the register write that makes it instead of comparing two stored copies of the format. The register modules get SHADOW_READ and a shadow_state output, the palette memory EXTRA_WORDS, the RAMDAC SHADOW. Simulation only.",
+  "files": [
+    {
+      "path": "rtl/profile256/palim_pvga1a_attribute_regs.v",
+      "before_sha256": "47b432d3f651ccdd80c5d545f0d7e59dcb965da14c22e4a8f2d276c9b34e9980",
+      "after_sha256": "8a5b70cf4a062ed2ecbf00e12e7f0b28988117e8909a0158bbcbfd9e1db6d6d3"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_color_host.v",
+      "before_sha256": "60de6c8b1ab746ce144481713d6049cc4ca70d7d3fbf50b1f566712ab01ab9fc",
+      "after_sha256": "96a29b1d696544133967fb60d8ca3b992a8ef61115e9142fe1cfdd9c7675b263"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_extension_host.v",
+      "before_sha256": "b78090b90200dfcbccb0f7c3496160d8950be311fcaae41e425eb0380b4d8afb",
+      "after_sha256": "8b35ba7b091b1a2a730dae32db73f07a91a1abd4889473cfaabd10e5c0f6a876"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_video.v",
+      "before_sha256": "02ca63b66fd1bfc920ad50a9724b82aaababce7ebb72973d733edae114da304a",
+      "after_sha256": "1a1d72d95413066b12497c4675b62b3c2b7fd1eddcbf86ac41601b94e5178c06"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_graphics_regs.v",
+      "before_sha256": "33f3fbb8bd21986152005de27903733023903d91ef547a5ace265232d0bb99fd",
+      "after_sha256": "f1302c32006c001b9cd26a0dd34ddfdb695aa602f8b6394177cb9b40df963c12"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_crtc_regs.v",
+      "before_sha256": "f364cfe921d17d91c1386a36214da9c42dfaa96abdebc77865ebfcd2cda24a2e",
+      "after_sha256": "8f1c585d26e8cf421ff4380b54a6da06ac906b8f79193ff35620ddd36dc0527d"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_extension_regs.v",
+      "before_sha256": "6aed98136aea2f81fadc99998d87cd637946020038b776e3278b545a91937266",
+      "after_sha256": "9dec89de753de7f71355813dd72b42fcc085096a19be5ad6418bff9b1fac9a58"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_misc_output.v",
+      "before_sha256": "d4a971515f51dca88e6b735d5e5a91c89cfec4e9180b2af8dd88d52444b70b20",
+      "after_sha256": "83645903fc2851d194c3c62af5d2c8f49ab0d7cebfb0c19aa90bdc92e81c9892"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_sequencer_regs.v",
+      "before_sha256": "ad829a305f398c2d41230cfa078d632d794e9c7a0fa13507035a94c125697b91",
+      "after_sha256": "7d2ad6481cb929b1240975d6a8c9502c459b2b93f9f72ed27b4d44fa8c0af828"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_palette_ram.v",
+      "before_sha256": "bdc532e1033566fcbc98bc03ce7c0961c5d9f709df0740c7256cba23e3a283d3",
+      "after_sha256": "a99b0e604a1710bfc07ff5d3bb8f1a19a7b85f68cc34da34e24e7d1b5334ea9d"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_ramdac.v",
+      "before_sha256": "5d8c75fd4659d0ee6143b2a5ddaa5f9af41fba4640fad64ffd9ab393fcb66830",
+      "after_sha256": "20e361026b1e303c6822e59567e68d5f65bb740b4ad2dc9e4d0381ddef716e2f"
+    },
+    {
+      "path": "rtl/monitor/palim_pvga1a_video.v",
+      "before_sha256": "6f550213f945c91d79dcfd2f8fab77b775925c80f8af0fd68130431c9813ba14",
+      "after_sha256": "4fba5d246d9fb7b0cb00691da8fc9cb6767704dbe1978bc65dbdbbd6dff1d5c5"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_color_host.v",
+      "before_sha256": "c4ce02ff37bf817298182f2b439b00ee00bd99e1e0c387d08bcfefda05d73f7e",
+      "after_sha256": "3d4e838480eb6ba750aae523658447c4a9210995f24b5c19f8a43aca0856a245"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_extension_host.v",
+      "before_sha256": "56ad7fa541037cbe7fe6d53ea7be6883dc9ff19cedfbd0a63e7749d34516760b",
+      "after_sha256": "b7c8cfc3a754345f806d59265e3d07fcfb7b28c76aaf75e1085d0ce03078d4a1"
+    },
+    {
+      "path": "tests/option_registers_tb.sv",
+      "before_sha256": "723ab933233d7bf91e761c25429b30c27de09869ff71381f47ae05def99ecf1e",
+      "after_sha256": "b56a9c9d02cacb5ffe9e753222960cbdd1b14863ae041b61f279c479c88b49a9"
+    }
+  ],
+  "added_files": [
+    "tests/compact_host_tb.sv",
+    "tools/test_compact_host.py"
+  ],
+  "results": {
+    "scope": "Simulation only; no fit, timing or physical-board claim",
+    "check_profile": "pass",
+    "test_options": "pass, seven jobs; job compact: lockstep of the default build against COMPACT_HOST=1 over the regression, 22,093,430 clocks, and with the external dot enable, the register status and the neutral options on both sides, 29,743,311 clocks, no mismatch",
+    "test_compact_host": "pass; seeds 1, 7 and 23, six rounds each (2,288,616, 2,160,219 and 2,284,525 clocks; 48,873, 52,652 and 55,183 requests); 44 mutants rejected",
+    "other_suites_pass": [
+      "test_profile",
+      "test_monitor_sense",
+      "test_monitor_detect",
+      "test_status_registers",
+      "test_crt_interrupt",
+      "test_scan_config",
+      "test_pixel_hold",
+      "test_external_dot",
+      "test_crt05_wrap",
+      "test_datasheet_corrections",
+      "test_mode7_mono_emulation",
+      "check_icarus_elaboration",
+      "check_capacity_elaboration",
+      "test_memory_profiles",
+      "test_addressing_only_capacity"
+    ]
+  },
+  "notes": [
+    "With COMPACT_HOST=1 no request is taken in the 128 clocks that follow the start of a reset, in which the copy of the registers is cleared; with 0 the first request is taken at once.",
+    "With COMPACT_HOST=1 a format write that is undone by a second write within the two pixels in which a display engine is being loaded (RESET_ENGINE, LOAD) restarts the engine; with 0 the engine keeps running. Any other change gives the same sequence on the same clocks.",
+    "tools/test_options.py job compact holds the first reset of its copy of the regression for 140 clocks; tests/compact_host_tb.sv makes no request in the 130 clocks after a reset.",
+    "Two changes tried as mutants have no effect on any output of the top and are not in the list: FFh on an error is also forced by the top, and the local requests of the colour host never match a stored register.",
+    "The capacity sources (rtl/scalable) do not offer COMPACT_HOST: their colour host and extension host only tie off the new ports, and profiles.json records the new hashes of the two files and of their bases.",
+    "tools/test_mode7_mono_emulation.py: the attribute registers of d22c419 used in its before step have no shadow_state port or SHADOW_READ parameter, so that step adds an unused parameter and a constant output of those names to its copy of that file.",
+    "Measured in a consumer on a Cyclone IV E (one fit, one seed, whole core): 396 logic elements and 226 registers fewer, the same number of memory blocks."
+  ]
+}

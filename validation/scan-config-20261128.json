@@ -1,0 +1,30 @@
+{
+  "schema": "palimbit-component-validation-v1",
+  "date": "2026-11-28",
+  "commit_before": "775ffd1a77e86a5b74fc04eed059877b62d5aa86",
+  "scope": "Simulation only (Verilator 5.050; Icarus for test_monitor_sense); no fit, timing or physical-board claim",
+  "change_record": "verification/scan-config-20261128.json",
+  "runs": {
+    "tools/test_scan_config.py": "PASS scan_config: 24 configurations (14 text, 10 graphics) match the written registers; window and raster position match the engine on 21160327 pixel enables",
+    "tools/test_monitor_detect.py": "PASS monitor detect: 9 checks and 10 adapter checks pass; on fb96476 the 5 corrected checks fail and the 4 control checks pass",
+    "tools/test_crt_interrupt.py": "PASS CRT interrupt: every check passes with STATUS_FROM_REGISTERS=1 and 0; on 4f46e3e every corrected check fails and every control check passes",
+    "tools/test_status_registers.py": "PASS status from registers: 37 checks pass, also with the external dot enable; on 30765ed the 25 corrected checks fail and the 12 control checks pass; regression passes with the option (214053 of 26061849 running clocks differ in display enable, 4574 in retrace)",
+    "tools/test_options.py (all jobs)": "PASS option qualification: baseline, rename, neutral, control, registers, options",
+    "tools/test_options.py --jobs reference --reference-dir <775ffd1 rtl/profile256> (every output, every clock)": "PASS option qualification: reference",
+    "tools/test_external_dot.py": "PASS external dot enable: regression with dot_ce from the internal rates, every edge, 2 of 3 and 7 of 8; default build ignores dot_ce",
+    "tools/test_pixel_hold.py": "PASS pixel-period hold: 5 checks pass on the current sources; on 736acae the 4 corrected checks fail and the 1 control checks pass",
+    "tools/test_crt05_wrap.py": "PASS CRT05 retrace: 129 checks pass on the current sources; on 9aa6fa8 the 64 corrected checks fail and the 65 control checks pass",
+    "tools/test_datasheet_corrections.py --capacities": "PASS datasheet corrections: 23 checks pass on the current sources; on fc95b9b the 11 corrected checks fail and the 12 control checks pass",
+    "tools/test_profile.py": "PASS PVGA1A 256 KiB native-BRAM regression",
+    "tools/test_monitor_sense.py": "PASS monitor RGB/monochrome/unloaded vectors, negative control and both wrappers",
+    "tools/test_memory_profiles.py": "PASS capacity regression",
+    "tools/check_profile.py": "PASS"
+  },
+  "scan_config": {
+    "configurations": 24,
+    "text": 14,
+    "graphics": 10,
+    "pixel_enables": 21160327
+  },
+  "lint": "verilator --lint-only -Wall, profile256 and monitor tops, defaults and all of STATUS_FROM_REGISTERS, EXTERNAL_DOT_ENABLE, MONITOR_DETECT_INPUT at 1: no new warning"
+}

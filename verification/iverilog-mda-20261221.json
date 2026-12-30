@@ -1,0 +1,66 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-12-21",
+  "previous_commit": "d22c419d5c0c33a1df0a6f8bbd35975c0469c135",
+  "summary": "Icarus Verilog elaborates every source selection: the text engine declares frame_start and timing_supported before their first use (no logic change). Attribute Mode Control bit 1 (Mono/Color Emulation, PVGA1A 19-73/74) is accepted in text for every core: TEXT_MDA no longer gates it and has no effect. Simulation only (Verilator 5.050, Icarus Verilog 13.0).",
+  "files": [
+    {
+      "path": "rtl/profile256/palim_pvga1a_attribute_regs.v",
+      "before_sha256": "aa3ad31aeed595f9f6a7ef853956fcd43180e476f40ea404c4bf52f1c6fca819",
+      "after_sha256": "47b432d3f651ccdd80c5d545f0d7e59dcb965da14c22e4a8f2d276c9b34e9980"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_text_engine.v",
+      "before_sha256": "9b4d8e99f5a203b943aad04174329eda1b3f4ca626640ac50954b606f2842966",
+      "after_sha256": "4632aa5298bb8f3090befb46784ef1d43b564f656a6dd4f11ce0d1b45c8ed01d"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_text_engine.v",
+      "before_sha256": "e424681a6cc78ed8a58516e95f9d45517d89bc98d107fb40946a97ecc902a942",
+      "after_sha256": "b79f7ba2ae2d41207c43de1d1d1e537a561318622a673a4e6353a2678ed16594"
+    }
+  ],
+  "added_files": [
+    "tests/mode7_mono_emulation_tb.sv",
+    "tools/test_mode7_mono_emulation.py",
+    "tools/check_icarus_elaboration.py"
+  ],
+  "results": {
+    "scope": "Simulation and elaboration only (Verilator 5.050, Icarus Verilog 13.0); no fit, timing or board claim",
+    "tools/check_profile.py": "pass",
+    "tools/check_icarus_elaboration.py": "pass: profile256 top and all roots, capacity sources at 256/512/1024 KiB and all roots, both monitor tops; the text engine of d22c419 is refused (declaration after use)",
+    "tools/test_mode7_mono_emulation.py": "pass: 5 checks on the current sources in Verilator (256 KiB and capacity sources) and Icarus; on d22c419 the 2 mono checks fail and the 3 control checks pass",
+    "tools/test_profile.py": "pass",
+    "tools/test_options.py": "pass: baseline, rename, neutral, control, registers, options",
+    "tools/test_datasheet_corrections.py --capacities": "pass",
+    "tools/check_capacity_elaboration.py": "pass",
+    "tools/test_memory_profiles.py": "pass",
+    "tools/test_addressing_only_capacity.py": "pass",
+    "tools/test_monitor_sense.py": "pass",
+    "tools/test_crt05_wrap.py": "pass",
+    "tools/test_crt_interrupt.py": "pass",
+    "tools/test_external_dot.py": "pass",
+    "tools/test_monitor_detect.py": "pass",
+    "tools/test_pixel_hold.py": "pass",
+    "tools/test_scan_config.py": "pass",
+    "tools/test_status_registers.py": "pass",
+    "Verilator --lint-only -Wall": "same warnings as d22c419 on both source lists, plus UNUSEDPARAM TEXT_MDA in palim_pvga1a_attribute_regs"
+  },
+  "notes": [
+    "The declaration of frame_start, timing_supported and the other single-bit nets of that line moved above the display_skew instance; nothing else changed in either text engine.",
+    "The 720x400 monochrome text bench switches the cursor off and uses no blinking attribute so that the frames compared do not depend on the blink phase.",
+    "test_crt05_wrap.py was run with MAKEFLAGS=PYTHON3=<native python>: on the test host the runner puts an MSYS python3 first in PATH, which cannot open the Windows path of verilator_includer. No source or runner change."
+  ],
+  "issues": {
+    "66": "text engine declaration order (Icarus)",
+    "67": "TEXT_MDA default refused AC10h bit 1 text",
+    "13": "mono emulation admitted only for AC10h=0Eh by a consumer-side patch; the component now accepts AC10h bit 1 for every value"
+  },
+  "evidence": {
+    "PVGA1A data sheet 19-73/19-74": "Attribute Mode Control register (index 10h) bit 1, Mono/Color Emulation: 0 = color display attributes, 1 = MDA attributes. A register bit of the chip, with no option that removes it.",
+    "IBM VGA technical reference 2-16": "Both the color/graphics and the monochrome emulation modes use the same 2-byte character/attribute format.",
+    "IBM VGA technical reference 2-72": "Underline Location register (CRT14) bits 4-0 give the scan line of the underline; no dependence on the emulation bit is stated.",
+    "IBM VGA technical reference 2-93": "Mono Emulation (bit 1): 1 selects monochrome emulation mode, 0 colour emulation mode; no further effect is described."
+  },
+  "decision": "Neither document describes a change in pixel output from AC10h bit 1, so the minimal reading is kept: the bit is stored and read back and text with it set is rendered by the existing palette, underline and blink path. TEXT_MDA stays on palim_pvga1a_video, palim_pvga1a_color_host and palim_pvga1a_attribute_regs so that cores that set it still elaborate; it has no effect. Verilator -Wall reports it as UNUSEDPARAM, the only new lint warning."
+}

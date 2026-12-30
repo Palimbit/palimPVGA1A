@@ -1,0 +1,502 @@
+{
+  "schema": "pvga-memory-profile-validation-v1",
+  "result": "pass within documented byte-planar scope",
+  "date": "2026-10-27",
+  "component_base_commit": "b3d3557fc0b6256690cc15db860e36605ba087b6",
+  "scope": "Simulation/elaboration only; extended word and chain4/dword layouts deferred; no board fit or physical benchmark",
+  "baseline_hashes_verified": 50,
+  "consumer_submodule_pin_unchanged": "b3d3557fc0b6256690cc15db860e36605ba087b6",
+  "stable_artifacts_unchanged": {
+    "build/mister-posted640-20261025-r1/output_files/PCS86SoundSDBIOS.rbf": "7f2886b9fa1fed9648636ba3e93ca7a39d8f4a552480e5fa426f5f7ab09bf5f9",
+    "build/mister-fastram640-20261025-r1/output_files/PCS86SoundSDBIOS.rbf": "a1ffa87356dca5d49afd52923093f7d86a8d43a2b6a992196190abaf665bb1ce",
+    "build/mister-sound-release-20261025-r1/output_files/PCS86SoundSDBIOS.rbf": "44632afafa45e7b3d774bec1e8252e68d5799be27e9a65b952e96ee9622077b4",
+    "build/mister-video-fifo-20261022-r1/output_files/PCS86Post.rbf": "f3efb0777c9b74b2ac7d502eba0bac1f2168f2826583fbe7c8f1937490df25f4"
+  },
+  "profile_results": [
+    {
+      "capacity_KiB": 256,
+      "host_transactions": 524602,
+      "host_writes": 262145,
+      "host_reads": 262146,
+      "text_profiles": 13,
+      "graphics_frames": 12,
+      "graphics_pixels": 2384000,
+      "high_frames": 0,
+      "transport_checks": 6
+    },
+    {
+      "capacity_KiB": 512,
+      "host_transactions": 1049151,
+      "host_writes": 524289,
+      "host_reads": 524290,
+      "text_profiles": 13,
+      "graphics_frames": 14,
+      "graphics_pixels": 2640000,
+      "high_frames": 2,
+      "transport_checks": 9
+    },
+    {
+      "capacity_KiB": 1024,
+      "host_transactions": 2098234,
+      "host_writes": 1048577,
+      "host_reads": 1048578,
+      "text_profiles": 13,
+      "graphics_frames": 18,
+      "graphics_pixels": 3152000,
+      "high_frames": 6,
+      "transport_checks": 12
+    }
+  ],
+  "elaboration": {
+    "result": "pass",
+    "sources": {
+      "rtl\\scalable\\pcs86_bios_cpu_decode.v": "9dd7a26185c06070de7af695c1483e1ae62bb772af0d0a28ca53ccd716361981",
+      "rtl\\scalable\\pcs86_bios_cpu_memory.v": "93bc6d21f3b8705602106861bdfca52ee73809b0c52e6339293ec6fea4cd23d4",
+      "rtl\\profile256\\pcs86_ce_delay_bram.sv": "67bb0e5180411f2b0209a5909f6bb4328f65fe1efec7548e4f3968c8f05e13e7",
+      "rtl\\profile256\\pcs86_fifo_head_bram.sv": "6e0fbb276f907fb640c6457b815129a2e8e205806a636729990575258fe66c4a",
+      "rtl\\profile256\\pcs86_mister_attribute_regs.v": "ff725f9fdbff927df231dea2e3bf064c3c6b1fda6855fff93e219bed02302823",
+      "rtl\\profile256\\pcs86_mister_blanking_vce.v": "17a914bd9bae255af37697d16779e331b433fb77ace393395fa6dc8a36aed9a2",
+      "rtl\\scalable\\pcs86_mister_color_host.v": "18caed74a4f6ff3d8e944f9fd83ccdcb9882ba9d181466b8101e91c7a87565cd",
+      "rtl\\profile256\\pcs86_mister_counter_vce.v": "e0834bdf8621385401c6b672124914bb436e73cd62392f5d828255c3711e4e61",
+      "rtl\\scalable\\pcs86_mister_display_address_vce.v": "b49d77280465464f95e8432ea78e2fa7240592f3e104468c8b7521546960d952",
+      "rtl\\profile256\\pcs86_mister_display_skew_vce.v": "44db4fc9753b058bdd31ed3df1e5708f37423f94eae63cb20f6a8353a64ac451",
+      "rtl\\scalable\\pcs86_mister_ext_host.v": "876d92c087c32731d8585d70d015e0d877e406427e98bf9d7e3c68a1b091cc5f",
+      "rtl\\scalable\\pcs86_mister_graphics_engine_vce.v": "d657a37a1e9967254953a11893bbbef31225fd0bf03b0d49360a80dbb22c8214",
+      "rtl\\scalable\\pcs86_mister_graphics_scanout_vce.v": "337f04bb7e8df9b419d439963735647a952967e5d305963c526bb177623134ff",
+      "rtl\\profile256\\pcs86_mister_retrace_delay_vce.v": "8c7680593c441405938ba7e8b663eb03075855c025b90116c62929c6e8538c66",
+      "rtl\\profile256\\pcs86_mister_scaler_window_vce.v": "b7565023797da913b475c4b8ac65758d08d3ac7b93c59c630f5a608fa553fe43",
+      "rtl\\scalable\\pcs86_mister_text_engine_vce.v": "31a714237cedcb0b2d9dee9d2793d3fbf4fe008cf1c3bfc33591bbff04c03e44",
+      "rtl\\scalable\\pcs86_mister_text_plan_vce.v": "4a0190cebeb63ea03f3ec287377271cfe28fea8c8e7b3487385af52b970d7836",
+      "rtl\\scalable\\pcs86_mister_text_rows_vce.v": "4c15b29a1ab282acb886c160ba10fd38f3fc84c573464df1306e7382da0874fd",
+      "rtl\\profile256\\pcs86_mister_timing_vce.v": "edcc5b9f3daa1989209af143b323a887685e50d48618346e3c5fd8eb384377ce",
+      "rtl\\scalable\\pcs86_mister_video.v": "da5f6b0a9951c6e6f701655882189d1893a1fa65da634c37f1d1f97237bb91d9",
+      "rtl\\scalable\\pcs86_mister_vram_bram.v": "236e16b61539608369d43713328c57248583b9b3e83c1e5b021aae8930f5d2e0",
+      "rtl\\scalable\\pcs86_video_gather.sv": "8ce52fe2dabd0fd5f2fb75bc073931cf9c2f3df71e11cb51f72eca117eb51faa",
+      "rtl\\scalable\\pcs86_video_port.sv": "26edef79ec2b95f26f9fe8e9455ced95ac44663f7fb08adfb6b6707ae94b8ff3",
+      "rtl\\profile256\\pcs86_video_tick.sv": "61543f72d06b9863f0134ccbdfbb1aa994da32ac9baec2d4300b9df6c4375ac4",
+      "rtl\\profile256\\pvga1a_256_pan_load_serializer_vce.v": "92fe2f250d8291de9e821c2f7443420eb532b7a73ce192e41f49d8e1e0f5fbae",
+      "rtl\\profile256\\pvga1a_256_streams_vce.v": "ebe53aaf683001020d2c08d1ff503a1d566cc10ba6dec2a1fd5b8d9ea2b31f70",
+      "rtl\\scalable\\pvga1a_decoded_cpu_memory.v": "9da918f3f765efc3e7f76c312b4c2893c49323d4be87d9f2df53e2147250bf7a",
+      "rtl\\profile256\\pvga1a_display_skew_vce.v": "b6a4b0c7f63808daf3619ec851c79502b587e3d74713338830a120f804a3e46f",
+      "rtl\\profile256\\pvga1a_ext_256_pixels_vce.v": "17739177d70354d67d716b12bd95f4cc76a3c7d268e0585068d00501446fc45f",
+      "rtl\\profile256\\pvga1a_ext_text_controls_vce.v": "f18b65c04af9df0e72f178b787268fff833f193f6204bf23bc3666914141248a",
+      "rtl\\profile256\\pvga1a_ext_text_pixel_vce.v": "d7117026444da6b65ec11f18f0d47c37f65d16214582e8c066995239cac4d13a",
+      "rtl\\profile256\\pvga1a_gc_interleave_streams_vce.v": "2724d8cd570085483fbc2a2baf0132ea56af51b5cb68ddc563ac41761ea26699",
+      "rtl\\profile256\\pvga1a_graphics_regs.v": "c8047a46c9534dd1e33495255b799e61cb1177ee0c5da44676d5a8b4c39d1f0f",
+      "rtl\\profile256\\pvga1a_paradise_address.v": "45187755ece6eddce1820f4d48b77aec9d236239d5b92cc1a0be871770e3b3b5",
+      "rtl\\scalable\\pvga1a_paradise_cpu_decode.v": "fb406513d24a91a182dc7f1d9ba4d75346aaf0d4d6ba5606538573e5ee9dede0",
+      "rtl\\profile256\\pvga1a_paradise_crtc_regs.v": "078a0840fa349a84ce175540d24dba22bef3cef0eaba6a105b66cd9fd74aad25",
+      "rtl\\profile256\\pvga1a_paradise_graphics_regs.v": "c4ee9decce478f625689d032589184dfadc2b59cac7e4e74614e61af56c91828",
+      "rtl\\profile256\\pvga1a_paradise_ma.v": "8c7ca0f85b30f04c05ca81aaf73437319bd0f28e8c52bd3bcdac5fc9f65886ae",
+      "rtl\\profile256\\pvga1a_paradise_ma_vce.v": "668c2ac8173b7c981e32a0896932e6730f62d3ed662e3cb5e2f225c2157500dc",
+      "rtl\\profile256\\pvga1a_paradise_misc_output.v": "d50c01036176884a16b96d7d58deee8a168ea24a53c9ffeaca06ca3778edc2f4",
+      "rtl\\profile256\\pvga1a_paradise_scan_values_vce.v": "dc5b49b3af4e9f70c538b21bb464d6f9351cc1a8f1603d2c3edb09fbb809113b",
+      "rtl\\profile256\\pvga1a_planar_datapath.v": "f07abf015f47a3c2b31fc807e8f9af43580ba3e0a478666113f28feb70369fe3",
+      "rtl\\profile256\\pvga1a_retrace_delay_vce.v": "179ebaf408b1635c4f018d8edb68efc49276902e28e76d2f4ed39fd806ddc921",
+      "rtl\\profile256\\pvga1a_sequencer_regs.v": "53834bda6e9137a31eb7b7fdc3dc2b465a637f9fe86d1a051938b9e17251c37e",
+      "rtl\\profile256\\pvga1a_text_panning_vce.v": "42d67222310c52e4fc2e870a0fa8c9e9331793e30345bba49771a363b3fb84d6",
+      "rtl\\profile256\\pvga1a_text_phase_vce.v": "f3cf7e9196ca3b815c36c9ee380759cebd6eadba456c2b6b62624d1e2df27141",
+      "rtl\\profile256\\vga_palette_ram.v": "d3d541ee09aa7158c74c61cf2e3d5c96566cf9f11224af218ddf99069ed38df8",
+      "rtl\\profile256\\vga_ramdac.v": "6b640afa8e06cee951c019eb47ad4585afa011fbf31ca39f9079839202273df1"
+    },
+    "cases": [
+      {
+        "top": "pcs86_mister_video",
+        "memory_bytes": 262144,
+        "address_bits": 16,
+        "expected_valid": true,
+        "exit_code": 0,
+        "log_sha256": "f1c54b17d1735a3b6ecd0e242a5c206f52cfafcc5bd6d193511d373a0b4cbd72"
+      },
+      {
+        "top": "pcs86_mister_video",
+        "memory_bytes": 524288,
+        "address_bits": 17,
+        "expected_valid": true,
+        "exit_code": 0,
+        "log_sha256": "1fd495d1bea6895e4375cdda620c8340402b81ac7a2c53e5e80398ffb083ee9e"
+      },
+      {
+        "top": "pcs86_mister_video",
+        "memory_bytes": 1048576,
+        "address_bits": 18,
+        "expected_valid": true,
+        "exit_code": 0,
+        "log_sha256": "8b23088a95c0ca76c6f18007f8d2000b6fce0455f5ca053df6714f128264c856"
+      },
+      {
+        "top": "pcs86_mister_video",
+        "memory_bytes": 393216,
+        "address_bits": 16,
+        "expected_valid": false,
+        "exit_code": 1,
+        "log_sha256": "fb02da778546becf1f9dbeac476de95850e6dae7da48a0c6444c477cc0cc6a87"
+      },
+      {
+        "top": "pcs86_mister_video",
+        "memory_bytes": 1048576,
+        "address_bits": 16,
+        "expected_valid": false,
+        "exit_code": 1,
+        "log_sha256": "fb02da778546becf1f9dbeac476de95850e6dae7da48a0c6444c477cc0cc6a87"
+      },
+      {
+        "top": "pcs86_mister_video",
+        "memory_bytes": 262144,
+        "address_bits": 18,
+        "expected_valid": false,
+        "exit_code": 1,
+        "log_sha256": "fb02da778546becf1f9dbeac476de95850e6dae7da48a0c6444c477cc0cc6a87"
+      },
+      {
+        "top": "pcs86_mister_vram_bram",
+        "memory_bytes": 262144,
+        "address_bits": 16,
+        "expected_valid": true,
+        "exit_code": 0,
+        "log_sha256": "84fc0140b39ac8bd3d6f7dcfe853df2ab9f64f4c821fdaf66cc0e6742b3a8b7d"
+      },
+      {
+        "top": "pcs86_mister_vram_bram",
+        "memory_bytes": 524288,
+        "address_bits": 17,
+        "expected_valid": true,
+        "exit_code": 0,
+        "log_sha256": "874a2856905fde609ab3da8c5b78063f4a9a839270efec59a0d5959dfe91d8d7"
+      },
+      {
+        "top": "pcs86_mister_vram_bram",
+        "memory_bytes": 1048576,
+        "address_bits": 18,
+        "expected_valid": true,
+        "exit_code": 0,
+        "log_sha256": "025c8a6009a7ebd5c87652374eaef859f54708fcec4022765c27fcf00684714e"
+      },
+      {
+        "top": "pcs86_mister_vram_bram",
+        "memory_bytes": 393216,
+        "address_bits": 16,
+        "expected_valid": false,
+        "exit_code": 1,
+        "log_sha256": "f50516070d3a41438b2ef9e7f55521476927886ec98136929e81cf493e04fda1"
+      },
+      {
+        "top": "pcs86_mister_vram_bram",
+        "memory_bytes": 1048576,
+        "address_bits": 16,
+        "expected_valid": false,
+        "exit_code": 1,
+        "log_sha256": "f50516070d3a41438b2ef9e7f55521476927886ec98136929e81cf493e04fda1"
+      },
+      {
+        "top": "pcs86_mister_vram_bram",
+        "memory_bytes": 262144,
+        "address_bits": 18,
+        "expected_valid": false,
+        "exit_code": 1,
+        "log_sha256": "f50516070d3a41438b2ef9e7f55521476927886ec98136929e81cf493e04fda1"
+      }
+    ],
+    "runner_sha256": "48c5a2585e95e6978e0d2775203eda4c5ff7f0fe2421bd6ed2e0d4aa7f8a41f5"
+  },
+  "regression": {
+    "result": "pass",
+    "scope": "Simulation of opt-in capacity profiles; no board fit or physical-board claim",
+    "capacities_KiB": [
+      256,
+      512,
+      1024
+    ],
+    "suites": [
+      "memory",
+      "transport",
+      "video"
+    ],
+    "input_hashes": {
+      "rtl\\scalable\\pcs86_bios_cpu_decode.v": "9dd7a26185c06070de7af695c1483e1ae62bb772af0d0a28ca53ccd716361981",
+      "rtl\\scalable\\pcs86_bios_cpu_memory.v": "93bc6d21f3b8705602106861bdfca52ee73809b0c52e6339293ec6fea4cd23d4",
+      "rtl\\profile256\\pcs86_ce_delay_bram.sv": "67bb0e5180411f2b0209a5909f6bb4328f65fe1efec7548e4f3968c8f05e13e7",
+      "rtl\\profile256\\pcs86_fifo_head_bram.sv": "6e0fbb276f907fb640c6457b815129a2e8e205806a636729990575258fe66c4a",
+      "rtl\\profile256\\pcs86_mister_attribute_regs.v": "ff725f9fdbff927df231dea2e3bf064c3c6b1fda6855fff93e219bed02302823",
+      "rtl\\profile256\\pcs86_mister_blanking_vce.v": "17a914bd9bae255af37697d16779e331b433fb77ace393395fa6dc8a36aed9a2",
+      "rtl\\scalable\\pcs86_mister_color_host.v": "18caed74a4f6ff3d8e944f9fd83ccdcb9882ba9d181466b8101e91c7a87565cd",
+      "rtl\\profile256\\pcs86_mister_counter_vce.v": "e0834bdf8621385401c6b672124914bb436e73cd62392f5d828255c3711e4e61",
+      "rtl\\scalable\\pcs86_mister_display_address_vce.v": "b49d77280465464f95e8432ea78e2fa7240592f3e104468c8b7521546960d952",
+      "rtl\\profile256\\pcs86_mister_display_skew_vce.v": "44db4fc9753b058bdd31ed3df1e5708f37423f94eae63cb20f6a8353a64ac451",
+      "rtl\\scalable\\pcs86_mister_ext_host.v": "876d92c087c32731d8585d70d015e0d877e406427e98bf9d7e3c68a1b091cc5f",
+      "rtl\\scalable\\pcs86_mister_graphics_engine_vce.v": "d657a37a1e9967254953a11893bbbef31225fd0bf03b0d49360a80dbb22c8214",
+      "rtl\\scalable\\pcs86_mister_graphics_scanout_vce.v": "337f04bb7e8df9b419d439963735647a952967e5d305963c526bb177623134ff",
+      "rtl\\profile256\\pcs86_mister_retrace_delay_vce.v": "8c7680593c441405938ba7e8b663eb03075855c025b90116c62929c6e8538c66",
+      "rtl\\profile256\\pcs86_mister_scaler_window_vce.v": "b7565023797da913b475c4b8ac65758d08d3ac7b93c59c630f5a608fa553fe43",
+      "rtl\\scalable\\pcs86_mister_text_engine_vce.v": "31a714237cedcb0b2d9dee9d2793d3fbf4fe008cf1c3bfc33591bbff04c03e44",
+      "rtl\\scalable\\pcs86_mister_text_plan_vce.v": "4a0190cebeb63ea03f3ec287377271cfe28fea8c8e7b3487385af52b970d7836",
+      "rtl\\scalable\\pcs86_mister_text_rows_vce.v": "4c15b29a1ab282acb886c160ba10fd38f3fc84c573464df1306e7382da0874fd",
+      "rtl\\profile256\\pcs86_mister_timing_vce.v": "edcc5b9f3daa1989209af143b323a887685e50d48618346e3c5fd8eb384377ce",
+      "rtl\\scalable\\pcs86_mister_video.v": "da5f6b0a9951c6e6f701655882189d1893a1fa65da634c37f1d1f97237bb91d9",
+      "rtl\\scalable\\pcs86_mister_vram_bram.v": "236e16b61539608369d43713328c57248583b9b3e83c1e5b021aae8930f5d2e0",
+      "rtl\\scalable\\pcs86_video_gather.sv": "8ce52fe2dabd0fd5f2fb75bc073931cf9c2f3df71e11cb51f72eca117eb51faa",
+      "rtl\\scalable\\pcs86_video_port.sv": "26edef79ec2b95f26f9fe8e9455ced95ac44663f7fb08adfb6b6707ae94b8ff3",
+      "rtl\\profile256\\pcs86_video_tick.sv": "61543f72d06b9863f0134ccbdfbb1aa994da32ac9baec2d4300b9df6c4375ac4",
+      "rtl\\profile256\\pvga1a_256_pan_load_serializer_vce.v": "92fe2f250d8291de9e821c2f7443420eb532b7a73ce192e41f49d8e1e0f5fbae",
+      "rtl\\profile256\\pvga1a_256_streams_vce.v": "ebe53aaf683001020d2c08d1ff503a1d566cc10ba6dec2a1fd5b8d9ea2b31f70",
+      "rtl\\scalable\\pvga1a_decoded_cpu_memory.v": "9da918f3f765efc3e7f76c312b4c2893c49323d4be87d9f2df53e2147250bf7a",
+      "rtl\\profile256\\pvga1a_display_skew_vce.v": "b6a4b0c7f63808daf3619ec851c79502b587e3d74713338830a120f804a3e46f",
+      "rtl\\profile256\\pvga1a_ext_256_pixels_vce.v": "17739177d70354d67d716b12bd95f4cc76a3c7d268e0585068d00501446fc45f",
+      "rtl\\profile256\\pvga1a_ext_text_controls_vce.v": "f18b65c04af9df0e72f178b787268fff833f193f6204bf23bc3666914141248a",
+      "rtl\\profile256\\pvga1a_ext_text_pixel_vce.v": "d7117026444da6b65ec11f18f0d47c37f65d16214582e8c066995239cac4d13a",
+      "rtl\\profile256\\pvga1a_gc_interleave_streams_vce.v": "2724d8cd570085483fbc2a2baf0132ea56af51b5cb68ddc563ac41761ea26699",
+      "rtl\\profile256\\pvga1a_graphics_regs.v": "c8047a46c9534dd1e33495255b799e61cb1177ee0c5da44676d5a8b4c39d1f0f",
+      "rtl\\profile256\\pvga1a_paradise_address.v": "45187755ece6eddce1820f4d48b77aec9d236239d5b92cc1a0be871770e3b3b5",
+      "rtl\\scalable\\pvga1a_paradise_cpu_decode.v": "fb406513d24a91a182dc7f1d9ba4d75346aaf0d4d6ba5606538573e5ee9dede0",
+      "rtl\\profile256\\pvga1a_paradise_crtc_regs.v": "078a0840fa349a84ce175540d24dba22bef3cef0eaba6a105b66cd9fd74aad25",
+      "rtl\\profile256\\pvga1a_paradise_graphics_regs.v": "c4ee9decce478f625689d032589184dfadc2b59cac7e4e74614e61af56c91828",
+      "rtl\\profile256\\pvga1a_paradise_ma.v": "8c7ca0f85b30f04c05ca81aaf73437319bd0f28e8c52bd3bcdac5fc9f65886ae",
+      "rtl\\profile256\\pvga1a_paradise_ma_vce.v": "668c2ac8173b7c981e32a0896932e6730f62d3ed662e3cb5e2f225c2157500dc",
+      "rtl\\profile256\\pvga1a_paradise_misc_output.v": "d50c01036176884a16b96d7d58deee8a168ea24a53c9ffeaca06ca3778edc2f4",
+      "rtl\\profile256\\pvga1a_paradise_scan_values_vce.v": "dc5b49b3af4e9f70c538b21bb464d6f9351cc1a8f1603d2c3edb09fbb809113b",
+      "rtl\\profile256\\pvga1a_planar_datapath.v": "f07abf015f47a3c2b31fc807e8f9af43580ba3e0a478666113f28feb70369fe3",
+      "rtl\\profile256\\pvga1a_retrace_delay_vce.v": "179ebaf408b1635c4f018d8edb68efc49276902e28e76d2f4ed39fd806ddc921",
+      "rtl\\profile256\\pvga1a_sequencer_regs.v": "53834bda6e9137a31eb7b7fdc3dc2b465a637f9fe86d1a051938b9e17251c37e",
+      "rtl\\profile256\\pvga1a_text_panning_vce.v": "42d67222310c52e4fc2e870a0fa8c9e9331793e30345bba49771a363b3fb84d6",
+      "rtl\\profile256\\pvga1a_text_phase_vce.v": "f3cf7e9196ca3b815c36c9ee380759cebd6eadba456c2b6b62624d1e2df27141",
+      "rtl\\profile256\\vga_palette_ram.v": "d3d541ee09aa7158c74c61cf2e3d5c96566cf9f11224af218ddf99069ed38df8",
+      "rtl\\profile256\\vga_ramdac.v": "6b640afa8e06cee951c019eb47ad4585afa011fbf31ca39f9079839202273df1",
+      "profiles.json": "c453828d025731a178d36bb5b1219939dd68a32db08498ce12b78fdb7a029f3b",
+      "tools\\test_memory_profiles.py": "f8f1d8f045ceedade40769ce71b51710a31065cbc40e507e169593be6c1737eb",
+      "tests\\memory_capacity_tb.sv": "c23fcaa898cef68b73ca44b1ebf11ab0c1eb7966063d9aea2571cd51f50fff89",
+      "tests\\transport_capacity_tb.sv": "f6425614d54699e77bcc3f8a472b75257c0142c6b9f2d48802b648a6c277d967",
+      "tests\\capacity_frames.svh": "f402049cfb901de1d380196cc9a7c63f84fe0c62f4a70427fa7bcbfc825287f7",
+      "tests\\pcs86_mister_video_tb.sv": "334c4c864778213ec7006f075fa99f3d18f9cefd71c8a356d7d6e8f1c4c57cb7",
+      "tests\\pcs86_mister_bram_video_memory.sv": "204391fd40265635b7bd456f6cb3d12d4a4e7e128f5d36da1b808af193558284"
+    },
+    "sources": {
+      "rtl\\scalable\\pcs86_bios_cpu_decode.v": "9dd7a26185c06070de7af695c1483e1ae62bb772af0d0a28ca53ccd716361981",
+      "rtl\\scalable\\pcs86_bios_cpu_memory.v": "93bc6d21f3b8705602106861bdfca52ee73809b0c52e6339293ec6fea4cd23d4",
+      "rtl\\profile256\\pcs86_ce_delay_bram.sv": "67bb0e5180411f2b0209a5909f6bb4328f65fe1efec7548e4f3968c8f05e13e7",
+      "rtl\\profile256\\pcs86_fifo_head_bram.sv": "6e0fbb276f907fb640c6457b815129a2e8e205806a636729990575258fe66c4a",
+      "rtl\\profile256\\pcs86_mister_attribute_regs.v": "ff725f9fdbff927df231dea2e3bf064c3c6b1fda6855fff93e219bed02302823",
+      "rtl\\profile256\\pcs86_mister_blanking_vce.v": "17a914bd9bae255af37697d16779e331b433fb77ace393395fa6dc8a36aed9a2",
+      "rtl\\scalable\\pcs86_mister_color_host.v": "18caed74a4f6ff3d8e944f9fd83ccdcb9882ba9d181466b8101e91c7a87565cd",
+      "rtl\\profile256\\pcs86_mister_counter_vce.v": "e0834bdf8621385401c6b672124914bb436e73cd62392f5d828255c3711e4e61",
+      "rtl\\scalable\\pcs86_mister_display_address_vce.v": "b49d77280465464f95e8432ea78e2fa7240592f3e104468c8b7521546960d952",
+      "rtl\\profile256\\pcs86_mister_display_skew_vce.v": "44db4fc9753b058bdd31ed3df1e5708f37423f94eae63cb20f6a8353a64ac451",
+      "rtl\\scalable\\pcs86_mister_ext_host.v": "876d92c087c32731d8585d70d015e0d877e406427e98bf9d7e3c68a1b091cc5f",
+      "rtl\\scalable\\pcs86_mister_graphics_engine_vce.v": "d657a37a1e9967254953a11893bbbef31225fd0bf03b0d49360a80dbb22c8214",
+      "rtl\\scalable\\pcs86_mister_graphics_scanout_vce.v": "337f04bb7e8df9b419d439963735647a952967e5d305963c526bb177623134ff",
+      "rtl\\profile256\\pcs86_mister_retrace_delay_vce.v": "8c7680593c441405938ba7e8b663eb03075855c025b90116c62929c6e8538c66",
+      "rtl\\profile256\\pcs86_mister_scaler_window_vce.v": "b7565023797da913b475c4b8ac65758d08d3ac7b93c59c630f5a608fa553fe43",
+      "rtl\\scalable\\pcs86_mister_text_engine_vce.v": "31a714237cedcb0b2d9dee9d2793d3fbf4fe008cf1c3bfc33591bbff04c03e44",
+      "rtl\\scalable\\pcs86_mister_text_plan_vce.v": "4a0190cebeb63ea03f3ec287377271cfe28fea8c8e7b3487385af52b970d7836",
+      "rtl\\scalable\\pcs86_mister_text_rows_vce.v": "4c15b29a1ab282acb886c160ba10fd38f3fc84c573464df1306e7382da0874fd",
+      "rtl\\profile256\\pcs86_mister_timing_vce.v": "edcc5b9f3daa1989209af143b323a887685e50d48618346e3c5fd8eb384377ce",
+      "rtl\\scalable\\pcs86_mister_video.v": "da5f6b0a9951c6e6f701655882189d1893a1fa65da634c37f1d1f97237bb91d9",
+      "rtl\\scalable\\pcs86_mister_vram_bram.v": "236e16b61539608369d43713328c57248583b9b3e83c1e5b021aae8930f5d2e0",
+      "rtl\\scalable\\pcs86_video_gather.sv": "8ce52fe2dabd0fd5f2fb75bc073931cf9c2f3df71e11cb51f72eca117eb51faa",
+      "rtl\\scalable\\pcs86_video_port.sv": "26edef79ec2b95f26f9fe8e9455ced95ac44663f7fb08adfb6b6707ae94b8ff3",
+      "rtl\\profile256\\pcs86_video_tick.sv": "61543f72d06b9863f0134ccbdfbb1aa994da32ac9baec2d4300b9df6c4375ac4",
+      "rtl\\profile256\\pvga1a_256_pan_load_serializer_vce.v": "92fe2f250d8291de9e821c2f7443420eb532b7a73ce192e41f49d8e1e0f5fbae",
+      "rtl\\profile256\\pvga1a_256_streams_vce.v": "ebe53aaf683001020d2c08d1ff503a1d566cc10ba6dec2a1fd5b8d9ea2b31f70",
+      "rtl\\scalable\\pvga1a_decoded_cpu_memory.v": "9da918f3f765efc3e7f76c312b4c2893c49323d4be87d9f2df53e2147250bf7a",
+      "rtl\\profile256\\pvga1a_display_skew_vce.v": "b6a4b0c7f63808daf3619ec851c79502b587e3d74713338830a120f804a3e46f",
+      "rtl\\profile256\\pvga1a_ext_256_pixels_vce.v": "17739177d70354d67d716b12bd95f4cc76a3c7d268e0585068d00501446fc45f",
+      "rtl\\profile256\\pvga1a_ext_text_controls_vce.v": "f18b65c04af9df0e72f178b787268fff833f193f6204bf23bc3666914141248a",
+      "rtl\\profile256\\pvga1a_ext_text_pixel_vce.v": "d7117026444da6b65ec11f18f0d47c37f65d16214582e8c066995239cac4d13a",
+      "rtl\\profile256\\pvga1a_gc_interleave_streams_vce.v": "2724d8cd570085483fbc2a2baf0132ea56af51b5cb68ddc563ac41761ea26699",
+      "rtl\\profile256\\pvga1a_graphics_regs.v": "c8047a46c9534dd1e33495255b799e61cb1177ee0c5da44676d5a8b4c39d1f0f",
+      "rtl\\profile256\\pvga1a_paradise_address.v": "45187755ece6eddce1820f4d48b77aec9d236239d5b92cc1a0be871770e3b3b5",
+      "rtl\\scalable\\pvga1a_paradise_cpu_decode.v": "fb406513d24a91a182dc7f1d9ba4d75346aaf0d4d6ba5606538573e5ee9dede0",
+      "rtl\\profile256\\pvga1a_paradise_crtc_regs.v": "078a0840fa349a84ce175540d24dba22bef3cef0eaba6a105b66cd9fd74aad25",
+      "rtl\\profile256\\pvga1a_paradise_graphics_regs.v": "c4ee9decce478f625689d032589184dfadc2b59cac7e4e74614e61af56c91828",
+      "rtl\\profile256\\pvga1a_paradise_ma.v": "8c7ca0f85b30f04c05ca81aaf73437319bd0f28e8c52bd3bcdac5fc9f65886ae",
+      "rtl\\profile256\\pvga1a_paradise_ma_vce.v": "668c2ac8173b7c981e32a0896932e6730f62d3ed662e3cb5e2f225c2157500dc",
+      "rtl\\profile256\\pvga1a_paradise_misc_output.v": "d50c01036176884a16b96d7d58deee8a168ea24a53c9ffeaca06ca3778edc2f4",
+      "rtl\\profile256\\pvga1a_paradise_scan_values_vce.v": "dc5b49b3af4e9f70c538b21bb464d6f9351cc1a8f1603d2c3edb09fbb809113b",
+      "rtl\\profile256\\pvga1a_planar_datapath.v": "f07abf015f47a3c2b31fc807e8f9af43580ba3e0a478666113f28feb70369fe3",
+      "rtl\\profile256\\pvga1a_retrace_delay_vce.v": "179ebaf408b1635c4f018d8edb68efc49276902e28e76d2f4ed39fd806ddc921",
+      "rtl\\profile256\\pvga1a_sequencer_regs.v": "53834bda6e9137a31eb7b7fdc3dc2b465a637f9fe86d1a051938b9e17251c37e",
+      "rtl\\profile256\\pvga1a_text_panning_vce.v": "42d67222310c52e4fc2e870a0fa8c9e9331793e30345bba49771a363b3fb84d6",
+      "rtl\\profile256\\pvga1a_text_phase_vce.v": "f3cf7e9196ca3b815c36c9ee380759cebd6eadba456c2b6b62624d1e2df27141",
+      "rtl\\profile256\\vga_palette_ram.v": "d3d541ee09aa7158c74c61cf2e3d5c96566cf9f11224af218ddf99069ed38df8",
+      "rtl\\profile256\\vga_ramdac.v": "6b640afa8e06cee951c019eb47ad4585afa011fbf31ca39f9079839202273df1"
+    },
+    "fixtures": {
+      "tests\\memory_capacity_tb.sv": "c23fcaa898cef68b73ca44b1ebf11ab0c1eb7966063d9aea2571cd51f50fff89",
+      "tests\\capacity_frames.svh": "f402049cfb901de1d380196cc9a7c63f84fe0c62f4a70427fa7bcbfc825287f7",
+      "tests\\pcs86_mister_video_tb.sv": "334c4c864778213ec7006f075fa99f3d18f9cefd71c8a356d7d6e8f1c4c57cb7",
+      "tests\\pcs86_mister_bram_video_memory.sv": "204391fd40265635b7bd456f6cb3d12d4a4e7e128f5d36da1b808af193558284"
+    },
+    "runner_sha256": "f8f1d8f045ceedade40769ce71b51710a31065cbc40e507e169593be6c1737eb",
+    "profiles_sha256": "c453828d025731a178d36bb5b1219939dd68a32db08498ce12b78fdb7a029f3b",
+    "jobs": [
+      {
+        "log": "memory-256\\verilate.log",
+        "seconds": 0.405,
+        "exit_code": 0,
+        "sha256": "b953cd68f2e4144adab115d690ba4d7b7bdf7c90266a18d32b4473784c57cd26"
+      },
+      {
+        "log": "memory-256\\build.log",
+        "seconds": 18.508,
+        "exit_code": 0,
+        "sha256": "9106cfb6a04881e9dec23be2eb9fff6eaeb1f7752e65ada57ecaaf58ad2c33f3"
+      },
+      {
+        "log": "memory-256\\simulation.log",
+        "seconds": 2.755,
+        "exit_code": 0,
+        "sha256": "7e04a8451a1a5076a0f844707514916f76dafb0a2e3ab9b30e6d704c60bd6ec5"
+      },
+      {
+        "log": "transport-256\\verilate.log",
+        "seconds": 0.254,
+        "exit_code": 0,
+        "sha256": "e980a974afa1884c49ee4ad8fc30089c1ebf8863e2c82439684b667721a34c51"
+      },
+      {
+        "log": "transport-256\\build.log",
+        "seconds": 8.359,
+        "exit_code": 0,
+        "sha256": "fe0c8a6204ca507ed28f5a95d9f008a6cc77ea72fde6aea4eb64b7ad06cd9817"
+      },
+      {
+        "log": "transport-256\\simulation.log",
+        "seconds": 0.206,
+        "exit_code": 0,
+        "sha256": "3d65b39bcfaee1b56c6f992b24f3745561db22a300b3be89eaf4dfc4706caa4d"
+      },
+      {
+        "log": "video-256\\verilate.log",
+        "seconds": 1.467,
+        "exit_code": 0,
+        "sha256": "cdc177c8af4990d7f58974d040aad9d2bf35600ac25670fea10950d243963e17"
+      },
+      {
+        "log": "video-256\\build.log",
+        "seconds": 28.979,
+        "exit_code": 0,
+        "sha256": "ba5e4717d8a6e401cfcfc7948d38715760c07d720b1e74e98841ddb978e0e20f"
+      },
+      {
+        "log": "video-256\\simulation.log",
+        "seconds": 103.115,
+        "exit_code": 0,
+        "sha256": "04e1b9379f90946c0c178ca2b468263ad4aea04c1812544e10a1279eaddf5d98"
+      },
+      {
+        "log": "memory-512\\verilate.log",
+        "seconds": 0.383,
+        "exit_code": 0,
+        "sha256": "67212a827da8b5635bcebb1083045e50fba32c9e2b2a1ecb27009c95144c3459"
+      },
+      {
+        "log": "memory-512\\build.log",
+        "seconds": 17.427,
+        "exit_code": 0,
+        "sha256": "39971ad98498b8f6809070ef7828732952194aa3c44569c37946348d4efdc355"
+      },
+      {
+        "log": "memory-512\\simulation.log",
+        "seconds": 4.851,
+        "exit_code": 0,
+        "sha256": "01701b900f9319f199e8865b697632e8b314235b5a01ebcb7338dabf19eb90c9"
+      },
+      {
+        "log": "transport-512\\verilate.log",
+        "seconds": 0.28,
+        "exit_code": 0,
+        "sha256": "512e5b8b1c5c29ba704e0c967a5be86b922a7bb758eebedd6c75ddbd92a96879"
+      },
+      {
+        "log": "transport-512\\build.log",
+        "seconds": 10.808,
+        "exit_code": 0,
+        "sha256": "2d57b754cb3aaf1dbc00c41382804e3bec19a8065804d7bda3d1d28a562ddab6"
+      },
+      {
+        "log": "transport-512\\simulation.log",
+        "seconds": 0.242,
+        "exit_code": 0,
+        "sha256": "96a9ab16c82157afc70467274865db4c0534cd9d95dc2f2e130f2061e35a23e6"
+      },
+      {
+        "log": "video-512\\verilate.log",
+        "seconds": 2.116,
+        "exit_code": 0,
+        "sha256": "7db1937257aec97fc4ebd761f0d282f0474e00309a7179a6085e8bef9e9e48f2"
+      },
+      {
+        "log": "video-512\\build.log",
+        "seconds": 29.406,
+        "exit_code": 0,
+        "sha256": "71d20b77d41bb85d151e2485cc2c2f467cc088d20508b19f38b5a7c8668934b4"
+      },
+      {
+        "log": "video-512\\simulation.log",
+        "seconds": 103.349,
+        "exit_code": 0,
+        "sha256": "8ae2fc09e2fd023ea55c92586029c592cc5df20b14fe92829179fe663a83c99f"
+      },
+      {
+        "log": "memory-1024\\verilate.log",
+        "seconds": 0.213,
+        "exit_code": 0,
+        "sha256": "46626788852bb1c456edfeb28f50f921c783db44a04d9b8d2e1075b6c3ead993"
+      },
+      {
+        "log": "memory-1024\\build.log",
+        "seconds": 12.939,
+        "exit_code": 0,
+        "sha256": "a1b96d1360f787ef1f96f3bb45844ff5117787ffe316b677cde34119d3cc985b"
+      },
+      {
+        "log": "memory-1024\\simulation.log",
+        "seconds": 10.04,
+        "exit_code": 0,
+        "sha256": "b075d256b8e81ce07bf0c05b32822dd2b7ffad483452db9e295f5aa0eee0fb65"
+      },
+      {
+        "log": "transport-1024\\verilate.log",
+        "seconds": 0.125,
+        "exit_code": 0,
+        "sha256": "a865b9a384cec1fc028b44609d9766c15106e84f9acba416314c5f8a2a1d7818"
+      },
+      {
+        "log": "transport-1024\\build.log",
+        "seconds": 6.247,
+        "exit_code": 0,
+        "sha256": "1280679f4b2ff1ecd2c6c8157dbc7b5ef85454e76a17b4942aa9a3d86d67d17d"
+      },
+      {
+        "log": "transport-1024\\simulation.log",
+        "seconds": 0.044,
+        "exit_code": 0,
+        "sha256": "77bb5bc9a60ebf1fa712cdb5b5ce171a0d05c439386d7ed2d4d6fcc65c39601c"
+      },
+      {
+        "log": "video-1024\\verilate.log",
+        "seconds": 1.005,
+        "exit_code": 0,
+        "sha256": "9351de8f88f414cf21720073dd9dc88d2ef25eca0817b3821e352c3ae1ae4784"
+      },
+      {
+        "log": "video-1024\\build.log",
+        "seconds": 23.489,
+        "exit_code": 0,
+        "sha256": "23c4d803b9091ee67bfffdc9609bd849ca551a6dae712890a0d692c6bce15e7f"
+      },
+      {
+        "log": "video-1024\\simulation.log",
+        "seconds": 95.933,
+        "exit_code": 0,
+        "sha256": "ba72fb86458c1f22dbdbc3726dccdc80081ab443397e41338568b24306f0910e"
+      }
+    ]
+  },
+  "receipt_hashes": {
+    "regression": "d15f82d058b79e7c2c0d71abcb72612e124e422f09e5b83f81a3f496b1583b3e",
+    "elaboration": "319edeb314159c38f3a40a8fca9c132cebba2abaea50601b5147e79682ae9865"
+  },
+  "total_graphics_pixels": 8176000,
+  "total_text_profiles": 39,
+  "total_graphics_frames": 44
+}

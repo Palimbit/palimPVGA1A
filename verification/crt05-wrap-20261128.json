@@ -1,0 +1,22 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-11-28",
+  "previous_commit": "9aa6fa8f4d13733d3fed3972ea9792d3af1c59dc",
+  "files": [
+    {
+      "path": "rtl/profile256/palim_pvga1a_timing.v",
+      "before_sha256": "7c74ababe2502279066b0394931677774735671f46c17a1f0d2b49be7e97d9d3",
+      "after_sha256": "d00c13d90100d69211549d1af95dd5783fcddbf264e41d86edaeb7c9b3cd612a"
+    }
+  ],
+  "added_files": [
+    {
+      "path": "tests/crt05_wrap_tb.sv",
+      "sha256": "4284c374b62662e6bd767d736ebb332eda00f9539a713e48b30ba53b1aff1073"
+    },
+    {
+      "path": "tools/test_crt05_wrap.py",
+      "sha256": "251c75fe9c200f5149ddd0ac322710763cb5be83f8b960628b3240dbbc176d3c"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-12-05",
+  "previous_commit": "9aa6fa8f4d13733d3fed3972ea9792d3af1c59dc",
+  "summary": "PR1_ADDRESSING_ONLY accepted by the capacity sources with MEMORY_BYTES=1048576; default builds unchanged; rtl/profile256 untouched",
+  "files": [
+    {
+      "path": "rtl/scalable/palim_pvga1a_video.v",
+      "before_sha256": "25f8a1ae27bdb435c5cba086b86488402ef6b56320cdf32b7105e5f36f8241ac",
+      "after_sha256": "ce31744190ceab085372943807f170750e35ddd5b4a99b9322f80cf0670b0dd1"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_color_host.v",
+      "before_sha256": "206a17d6b7939d5dd8a2481a5b210249042ac83b35cb664cfcdda10501301df4",
+      "after_sha256": "f616c5a864a7f415385ed9a3a85afce07710494447a502464a17b874d8c32979"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_extension_host.v",
+      "before_sha256": "0927cfe7817dbd2bab17cb99beb3b24be2f3e78ab67a64fdaa1eb2c414d9f0e7",
+      "after_sha256": "f04e44a18a05f3cfa204af0918fd4f29228250bf040892f15fda73d15a3d8102"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_cpu_memory.v",
+      "before_sha256": "714d11a4d952c5a244f90e431b9b5e9c296f736164ed37568c40f2f1d0cf3264",
+      "after_sha256": "1af6ae474c1789a034e7da297269595cfc9ec98d165bd62752ae599562b0b476"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_cpu_window_decode.v",
+      "before_sha256": "5402362ebed7f0e0ed17c699ad229b8dfb3a029c197ebd701e80fc6739b6b7f7",
+      "after_sha256": "139a5084917e523cf55d6ae7b9950b9f306e2f89aa5c6f3637042c441ef5b7a4"
+    }
+  ],
+  "added_files": [
+    {
+      "path": "tests/addressing_only_capacity_tb.sv",
+      "sha256": "871dcdbe8c6b973bcbbf9075afb7a8bbdfb63a3cd3bf1930e736bbe66e31a203"
+    },
+    {
+      "path": "tools/test_addressing_only_capacity.py",
+      "sha256": "44274b7ceaf9cd735feb1b340c49174c8adfff848f15277696d64c5196f0fc34"
+    }
+  ]
+}

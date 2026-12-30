@@ -1,0 +1,44 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-12-07",
+  "previous_commit": "e40207423de1cd3bad8c6d71c1ea7cf1302e9a85",
+  "summary": "PR0A/PR0B count 4 KiB pages from the start of the A0000h window (video address 0); the page sum of A15:12 and the offset forms video address bits 19:12 with its carry. Fixture oracles that placed A0000h at video page 32 follow the same rule. Simulation only.",
+  "files": [
+    {
+      "path": "rtl/profile256/palim_pvga1a_pr0_address.v",
+      "before_sha256": "93b63c1f9fd74cd293de151de55ecf3544170df6ee012609afe9a60abef332fe",
+      "after_sha256": "f9d591e722c94940d331aaa76d18b19223809fdd402ab6bf781b1e11ff9e702d"
+    },
+    {
+      "path": "tests/capacity_frames.svh",
+      "before_sha256": "7ea85443dfd2724c9ce1676122237bc0e39f2c546bbdd1bf71cfaf882339f038",
+      "after_sha256": "1e4f23bc933b465f25439451b680a6174d3417f87ed5b81481af928c5dddb84b"
+    },
+    {
+      "path": "tests/extended_frames.svh",
+      "before_sha256": "a871eea0a9830e340e44c365441fb1ef7cd57fc636fb97dcbae8f022d0f94aaa",
+      "after_sha256": "76117f15b035761e111ec10f0e189bd51e28df7904eecd24c7b3fe8cccacf259"
+    },
+    {
+      "path": "tests/memory_capacity_tb.sv",
+      "before_sha256": "5f8738c04c80b8879273960356c165108f92cd7165ed738b2f48f676c8d08bb0",
+      "after_sha256": "b36c85d76b89e7446a190f5416cb5d8dbc1d2acc553a9251ebf472f64d4a9059"
+    },
+    {
+      "path": "tests/option_registers_tb.sv",
+      "before_sha256": "8b5bff09b0180e686475363fdc6785dcf4893db34b5a52e3cd3705fd56dbe918",
+      "after_sha256": "723ab933233d7bf91e761c25429b30c27de09869ff71381f47ae05def99ecf1e"
+    }
+  ],
+  "validation": {
+    "scope": "Simulation only (Verilator 5.050); no fit, timing or board claim",
+    "tools/check_profile.py": "pass",
+    "tools/test_memory_profiles.py": "pass: memory, video and transport at 256, 512 and 1024 KiB; text at 512 and 1024 KiB",
+    "tools/test_addressing_only_capacity.py": "pass",
+    "tools/check_capacity_elaboration.py": "pass",
+    "tools/test_profile.py": "pass",
+    "tools/test_options.py": "pass: baseline, rename, neutral, control, registers, options",
+    "tools/test_datasheet_corrections.py": "pass",
+    "control": "the RTL of the previous commit with these fixtures fails: memory suite at 512 KiB (CPU read of A0000h) and video suite at 512 KiB (first pixel of the high frame)"
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-12-22",
+  "previous_commit": "8280eb9ef9a562f46ce47e32292df52f6ac7ecf1",
+  "files": [
+    {
+      "path": "rtl/profile256/palim_pvga1a_graphics_engine.v",
+      "before_sha256": "9b80ea70e6cc945aff092340dbf7ee5e38c3615cb963448c2d8aa8c4b2804103",
+      "after_sha256": "33dc97dc5bd6cf20969b1bbc8478b68c15d2831e266eac3c75225fb91ef268a4"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_text_engine.v",
+      "before_sha256": "4632aa5298bb8f3090befb46784ef1d43b564f656a6dd4f11ce0d1b45c8ed01d",
+      "after_sha256": "b94b180ad2448039852861f302c71f18ffe67602779a92e30fd14deedf61c8e7"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_video.v",
+      "before_sha256": "02ca63b66fd1bfc920ad50a9724b82aaababce7ebb72973d733edae114da304a",
+      "after_sha256": "eb70de14b33b09f3c965d58b34e2fb0375653acebceb410ad8caf142ffd7e51c"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_text_phase.v",
+      "before_sha256": "e7693a163e3ba7598a919018c412054f93ba909005aa333dffb5bbabd67fbe81",
+      "after_sha256": "0484d48f0ef92dc6ba0d90935a205341f2aaa40213f9c006b016267bdc9da041"
+    },
+    {
+      "path": "rtl/monitor/palim_pvga1a_video.v",
+      "before_sha256": "6f550213f945c91d79dcfd2f8fab77b775925c80f8af0fd68130431c9813ba14",
+      "after_sha256": "4a9ff9c1ac6b5b29c09df13350296f36ece1b2ceb277e147db18bfd4bfa7a042"
+    }
+  ],
+  "added_files": [
+    "docs/compact-display-20261222.md",
+    "rtl/profile256/palim_pvga1a_graphics_scanout_ram.v",
+    "rtl/profile256/palim_pvga1a_video_transport.sv",
+    "tests/compact_display_random_tb.sv",
+    "tools/test_compact_display.py",
+    "tools/test_compact_display_random.py"
+  ],
+  "summary": "COMPACT_DISPLAY: one fetch transport, graphics quads and delays in block RAM, narrow blink counters and a mode-change flag. Default 0 builds the logic of the previous commit.",
+  "scope": "Simulation, and one fit of the small Cyclone IV core at seed 1. No board run.",
+  "lockstep": {
+    "tool": "tools/test_compact_display.py",
+    "compared": "every output of the top on every clock, COMPACT_DISPLAY=1 against 0",
+    "runs": {
+      "profile256-board": {
+        "compared_clock_cycles": 29743311,
+        "mismatches": 0
+      },
+      "profile256-default": {
+        "compared_clock_cycles": 22093430,
+        "mismatches": 0
+      },
+      "profile256-all": {
+        "compared_clock_cycles": 29743311,
+        "mismatches": 0
+      },
+      "monitor-board": {
+        "compared_clock_cycles": 29743311,
+        "mismatches": 0,
+        "note": "MONITOR_LOAD=0 on both sides"
+      },
+      "monitor-default": {
+        "compared_clock_cycles": 22093430,
+        "mismatches": 0,
+        "note": "MONITOR_LOAD=0 on both sides"
+      }
+    }
+  },
+  "random": {
+    "tool": "tools/test_compact_display_random.py",
+    "bench": "tests/compact_display_random_tb.sv",
+    "runs": {
+      "seed1": {
+        "rounds": 800,
+        "ran": 516,
+        "faulted": 239,
+        "starved": 294,
+        "cycles": 23742025,
+        "visible_dots": 4086231,
+        "seconds": 34.4
+      },
+      "seed2": {
+        "rounds": 800,
+        "ran": 509,
+        "faulted": 229,
+        "starved": 291,
+        "cycles": 23044388,
+        "visible_dots": 3360231,
+        "seconds": 31.2
+      },
+      "seed3": {
+        "rounds": 800,
+        "ran": 509,
+        "faulted": 253,
+        "starved": 287,
+        "cycles": 23486256,
+        "visible_dots": 3555712,
+        "seconds": 32.2
+      }
+    },
+    "quads_shown_on_first_enable_after_response": {
+      "seed1": 13,
+      "seed2": 4,
+      "seed3": 18
+    }
+  },
+  "mutants": [
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@wire empty=boundary?count==0:!shown;@@wire empty=1'b0;",
+      "rejected": true,
+      "by": "difference at cycle 214654"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@running?{line_start@@1'b1 ?{line_start",
+      "rejected": true,
+      "by": "difference at cycle 176607"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@write_step<=1;write_place<=tail@@write_step<=2;write_place<=tail",
+      "rejected": true,
+      "by": "difference at cycle 176632"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_video_transport.sv@@source_data[127:64]<=half@@source_data[63:0]<=half",
+      "rejected": true,
+      "by": "difference at cycle 496700"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_video_transport.sv@@HOLD_RESPONSE:if(pixel_ce)port_state<=IDLE;@@HOLD_RESPONSE:port_state<=IDLE;",
+      "rejected": true,
+      "by": "difference at cycle 119841"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_video_transport.sv@@16'd4:16'd0@@16'd8:16'd0",
+      "rejected": true,
+      "by": "difference at cycle 496456"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@if(delayed[9])begin saved_gc<=graphics_mode;@@if(1'b0)begin saved_gc<=graphics_mode;",
+      "rejected": true,
+      "by": "difference at cycle 496704"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_engine.v@@assign plain_window=late_window;@@assign plain_window=early_window;",
+      "rejected": true,
+      "by": "difference at cycle 176608"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@write_step<=1;write_place<=tail;@@write_step<=1;write_place<=head;",
+      "rejected": true,
+      "by": "difference at cycle 176609"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@show && !full_rate && clocking_supported@@show && clocking_supported",
+      "rejected": true,
+      "by": "difference at cycle 904000"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@gc[6]?paired:gc[5]?interleaved:planar@@gc[6]?paired:planar",
+      "rejected": true,
+      "by": "difference at cycle 496700"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@:next_head-4'd1;@@:next_head;",
+      "rejected": true,
+      "by": "difference at cycle 176610"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@word[p*8+7-dot]@@word[p*8+dot]",
+      "rejected": true,
+      "by": "difference at cycle 176609"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@6-2*dot[1:0]@@7-2*dot[1:0]",
+      "rejected": true,
+      "by": "difference at cycle 496700"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@(dot[0]?0:4)@@(dot[0]?4:0)",
+      "rejected": true,
+      "by": "difference at cycle 900429"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@full_rate?next_dot[3:2]:next_dot[4:3]@@next_dot[4:3]",
+      "rejected": true,
+      "by": "difference at cycle 904000"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@word[delayed[1:0]*8+:8]@@word[{~delayed[1],delayed[0]}*8+:8]",
+      "rejected": true,
+      "by": "difference at cycle 904000"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@.DEPTH(LEAD_CYCLES-1)@@.DEPTH(LEAD_CYCLES)",
+      "rejected": true,
+      "by": "difference at cycle 176608"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "palim_pvga1a_graphics_scanout_ram.v@@wire [3:0] next_head=pixel_ce && pop?head+4'd1:head;@@wire [3:0] next_head=head;",
+      "rejected": true,
+      "by": "difference at cycle 176610"
+    },
+    {
+      "bench": "tests/compact_display_random_tb.sv",
+      "mutant": "compact_display_random_tb.sv@@.video_rsp_stored(stored),@@.video_rsp_stored(rsp && selected_graphics),",
+      "rejected": true,
+      "by": "Aborting..."
+    },
+    {
+      "bench": "lockstep of the top, option set board",
+      "mutant": "palim_pvga1a_video.v@@COMPACT_DISPLAY?(config_moved || config_changing):@@COMPACT_DISPLAY?config_moved:",
+      "rejected": true
+    },
+    {
+      "bench": "lockstep of the top, option set board",
+      "mutant": "palim_pvga1a_video.v@@if(!reset_n || config_taken)config_moved<=0;@@if(!reset_n)config_moved<=0;",
+      "rejected": true
+    },
+    {
+      "bench": "lockstep of the top, option set board",
+      "mutant": "palim_pvga1a_video.v@@.video_rsp_stored(consumer_stored)@@.video_rsp_stored(consumer_rsp)",
+      "rejected": false
+    },
+    {
+      "bench": "lockstep of the top, option set board",
+      "mutant": "palim_pvga1a_text_engine.v@@COMPACT_DISPLAY?$clog2(@@COMPACT_DISPLAY?-1+$clog2(",
+      "rejected": true
+    }
+  ],
+  "mutants_note": "The surviving mutant wires the store strobe of the top to the response strobe. The regression memory never answers late enough for it to matter; the same miswiring in the bench is rejected (first entry of the last random batch). The top has no check of its own for it.",
+  "option_suite": {
+    "tool": "tools/test_options.py",
+    "result": "pass",
+    "jobs": [
+      "baseline",
+      "rename",
+      "neutral",
+      "control",
+      "registers",
+      "options"
+    ]
+  },
+  "exception": "A change of the mode registers made after an engine is set up and undone before the engine is primed is noticed with the option and not with the default.",
+  "fit": {
+    "device": "EP4CE22, small Cyclone IV core, full fit, seed 1",
+    "before": {
+      "logic_elements": 19100,
+      "registers": 6175,
+      "m9k": 62,
+      "component": {
+        "logic_elements": 6018,
+        "registers": 2787,
+        "m9k": 16
+      }
+    },
+    "after": {
+      "logic_elements": 17979,
+      "registers": 5504,
+      "m9k": 58,
+      "component": {
+        "logic_elements": 4916,
+        "registers": 2116,
+        "m9k": 12
+      }
+    },
+    "note": "Registers as in the fit summary. No negative slack in either fit."
+  },
+  "not_done": [
+    "rtl/scalable unchanged",
+    "no board run"
+  ],
+  "icarus": {
+    "tool": "tools/check_icarus_elaboration.py",
+    "result": "pass",
+    "elaborations": 9,
+    "note": "Adds the case profile256 with COMPACT_DISPLAY=1; the negative control gives the older text engine the parameter the top now passes."
+  }
+}

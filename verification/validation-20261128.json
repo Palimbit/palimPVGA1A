@@ -1,0 +1,19 @@
+{
+  "schema": "palimbit-component-validation-v1",
+  "date": "2026-11-28",
+  "commit_before": "9aa6fa8f4d13733d3fed3972ea9792d3af1c59dc",
+  "scope": "Simulation only (Verilator 5.050, Icarus for test_monitor_sense); no fit, timing or physical-board claim",
+  "change_record": "verification/crt05-wrap-20261128.json",
+  "runs": {
+    "tools/test_crt05_wrap.py": "PASS CRT05 retrace: 129 checks pass on the current sources; on 9aa6fa8 the 64 corrected checks fail and the 65 control checks pass",
+    "tools/test_options.py (baseline, rename, neutral, control, registers, options)": "PASS option qualification: baseline, rename, neutral, control, registers, options",
+    "tools/test_options.py --jobs reference --reference-dir <9aa6fa8 rtl/profile256>": "PASS option qualification: reference",
+    "tools/test_datasheet_corrections.py --capacities": "PASS datasheet corrections: 23 checks pass on the current sources; on fc95b9b the 11 corrected checks fail and the 12 control checks pass",
+    "tools/test_profile.py": "PASS PVGA1A 256 KiB native-BRAM regression",
+    "tools/test_monitor_sense.py": "PASS monitor RGB/monochrome/unloaded vectors, negative control and both wrappers",
+    "tools/test_memory_profiles.py": "PASS capacity regression",
+    "tools/check_profile.py": "PASS"
+  },
+  "changed_modes": "64 of 129 fixtures of tests/crt05_wrap_tb.sv: delayed end past the line total (layout 0 = 40-column BIOS values, delays 1-3; layout 2 delays 2-3; layout 3 delays 1-3), refused before, accepted now. The 65 others and the authored regression are identical on every clock (reference lockstep against 9aa6fa8).",
+  "lint": "verilator --lint-only -Wall on palim_pvga1a_timing: 19 warnings, all already present before (25 before with palim_pvga1a_retrace_delay); none new"
+}

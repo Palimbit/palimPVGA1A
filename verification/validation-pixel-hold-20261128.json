@@ -1,0 +1,39 @@
+{
+  "schema": "palimbit-component-validation-v1",
+  "date": "2026-11-28",
+  "commit_before": "736acae5c07ca18a2b2dc909e02ddfbd92fef24c",
+  "scope": "Simulation only (Verilator 5.050; Icarus for test_monitor_sense); no fit, timing or physical-board claim",
+  "change_record": "verification/pixel-hold-20261128.json",
+  "runs": {
+    "tools/test_pixel_hold.py": "PASS pixel-period hold: 5 checks pass on the current sources; on 736acae the 4 corrected checks fail and the 1 control checks pass",
+    "tools/test_options.py (baseline, rename, neutral, control, registers, options; RGB at pixel_ce_out for baseline and rename)": "PASS option qualification: baseline, rename, neutral, control, registers, options",
+    "tools/test_options.py --jobs reference --reference-dir <736acae rtl/profile256> (every output, every clock)": "FAIL as expected: first mismatch at cycle 610148, differing bits 0x63a7, all within red/green/blue",
+    "tools/test_options.py --jobs reference --reference-dir <736acae rtl/profile256> --rgb-at-enable": "PASS option qualification: reference",
+    "tools/test_crt05_wrap.py": "PASS CRT05 retrace: 129 checks pass on the current sources; on 9aa6fa8 the 64 corrected checks fail and the 65 control checks pass",
+    "tools/test_datasheet_corrections.py --capacities": "PASS datasheet corrections: 23 checks pass on the current sources; on fc95b9b the 11 corrected checks fail and the 12 control checks pass",
+    "tools/test_profile.py": "PASS PVGA1A 256 KiB native-BRAM regression",
+    "tools/test_monitor_sense.py": "PASS monitor RGB/monochrome/unloaded vectors, negative control and both wrappers",
+    "tools/test_memory_profiles.py": "PASS capacity regression",
+    "tools/check_profile.py": "PASS"
+  },
+  "changed_edges_before": {
+    "text, undivided": [
+      726289,
+      285982
+    ],
+    "text, divided": [
+      838201,
+      350084
+    ],
+    "graphics, undivided": [
+      1239825,
+      607972
+    ],
+    "graphics, divided": [
+      2097183,
+      1295352
+    ],
+    "note": "[edges between pixel enables checked, edges whose RGB moved] in the authored regression on 736acae; 0 moved on the current sources; HSYNC, VSYNC and display enable 0 moved of 4901498 in both"
+  },
+  "lint": "verilator --lint-only -Wall, profile256 and monitor tops: no new warning (the unused-bits warning moves from palette_rgb to output_rgb)"
+}

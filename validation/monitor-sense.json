@@ -1,0 +1,55 @@
+{
+  "status": "pass",
+  "rgb_vectors": 12,
+  "negative_controls_rejected": 1,
+  "wrapper_elaborations": 2,
+  "jobs": [
+    {
+      "name": "rgb-compile",
+      "exit_code": 0,
+      "negative": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "rgb",
+      "exit_code": 0,
+      "negative": false,
+      "log_sha256": "2f64ded4c968f8010000e153b90c8e5fb461114166422444f6e49957cc719371"
+    },
+    {
+      "name": "unloaded-negative-compile",
+      "exit_code": 0,
+      "negative": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "unloaded-negative",
+      "exit_code": 1,
+      "negative": true,
+      "log_sha256": "d8f22b4ada647204ff29ee2bf1f247df634e58669637a8fe23c14f30ada697b1"
+    },
+    {
+      "name": "profile256-elaboration",
+      "exit_code": 0,
+      "negative": false,
+      "log_sha256": "5a6e06c37b713f59c82b190dd07af1fb8b929a1f46ce0542deb3d9180daa53b0"
+    },
+    {
+      "name": "scalable-elaboration",
+      "exit_code": 0,
+      "negative": false,
+      "log_sha256": "3d505b301c33944b9b1a89ed5f0eaae5e7a34ba097fb2641807a12da1831fbb4"
+    }
+  ],
+  "files_sha256": {
+    "rtl/monitor/pcs86_mister_video.v": "02f4380feb6a1b3f80bfabac3d26aa4b2eeb6938c26af66b3567d8676c3422c1",
+    "rtl/monitor/pcs86_mister_video_scalable.v": "f12b432a597b0f386991d982ac5a926bc21b4d77f9563a69d97abbd90ef84d48",
+    "rtl/monitor/pvga1a_monitor_sense.v": "81c262dd978fa3d6a0563773ecaa85944c4ac06e6b1690d2e982fe0957530fc1",
+    "tests/monitor_sense_tb.sv": "22fd79f24d602a1a8121e9c67d9d8d526e373f98ae2e7a9f350cb4b0bc7e8323",
+    "doc/keen-monitor-sense.md": "0a2eeab79cd51392bfa29bda6fb41ea1fe1991b9ea0b763f2af0fbeba3b3f07a"
+  },
+  "limits": [
+    "Nominal functional thresholds, not analogue measurements",
+    "No new physical acceptance or full-game RTL execution"
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "schema": "pvga-memory-profiles-v2",
+  "baseline_commit": "b3d3557fc0b6256690cc15db860e36605ba087b6",
+  "baseline_immutable": false,
+  "sources": [
+    "rtl/scalable/palim_pvga1a_cpu_window_decode.v",
+    "rtl/scalable/palim_pvga1a_cpu_memory.v",
+    "rtl/profile256/palim_pvga1a_ce_delay_bram.sv",
+    "rtl/profile256/palim_pvga1a_fifo_head_bram.sv",
+    "rtl/profile256/palim_pvga1a_attribute_regs.v",
+    "rtl/profile256/palim_pvga1a_blanking.v",
+    "rtl/scalable/palim_pvga1a_color_host.v",
+    "rtl/profile256/palim_pvga1a_crtc_counter.v",
+    "rtl/scalable/palim_pvga1a_display_address.v",
+    "rtl/profile256/palim_pvga1a_display_skew.v",
+    "rtl/scalable/palim_pvga1a_extension_host.v",
+    "rtl/scalable/palim_pvga1a_graphics_engine.v",
+    "rtl/scalable/palim_pvga1a_graphics_scanout.v",
+    "rtl/profile256/palim_pvga1a_raster.v",
+    "rtl/profile256/palim_pvga1a_retrace_delay.v",
+    "rtl/profile256/palim_pvga1a_scaler_window.v",
+    "rtl/scalable/palim_pvga1a_text_engine.v",
+    "rtl/scalable/palim_pvga1a_text_plan.v",
+    "rtl/scalable/palim_pvga1a_text_rows.v",
+    "rtl/profile256/palim_pvga1a_timing.v",
+    "rtl/scalable/palim_pvga1a_video.v",
+    "rtl/scalable/palim_pvga1a_vram_bram.v",
+    "rtl/scalable/palim_pvga1a_video_gather.sv",
+    "rtl/scalable/palim_pvga1a_video_port.sv",
+    "rtl/profile256/palim_pvga1a_video_tick.sv",
+    "rtl/profile256/palim_pvga1a_pan_load_serializer.v",
+    "rtl/profile256/palim_pvga1a_streams_256.v",
+    "rtl/scalable/palim_pvga1a_decoded_cpu_memory.v",
+    "rtl/profile256/palim_pvga1a_display_skew_single.v",
+    "rtl/profile256/palim_pvga1a_pixels_256.v",
+    "rtl/profile256/palim_pvga1a_text_controls.v",
+    "rtl/profile256/palim_pvga1a_text_pixel.v",
+    "rtl/profile256/palim_pvga1a_interleave_streams.v",
+    "rtl/profile256/palim_pvga1a_graphics_regs.v",
+    "rtl/profile256/palim_pvga1a_pr0_address.v",
+    "rtl/scalable/palim_pvga1a_cpu_decode.v",
+    "rtl/profile256/palim_pvga1a_crtc_regs.v",
+    "rtl/profile256/palim_pvga1a_extension_regs.v",
+    "rtl/profile256/palim_pvga1a_memory_address.v",
+    "rtl/profile256/palim_pvga1a_memory_address_vce.v",
+    "rtl/profile256/palim_pvga1a_misc_output.v",
+    "rtl/profile256/palim_pvga1a_scan_values.v",
+    "rtl/profile256/palim_pvga1a_planar_datapath.v",
+    "rtl/profile256/palim_pvga1a_retrace_delay_single.v",
+    "rtl/profile256/palim_pvga1a_sequencer_regs.v",
+    "rtl/profile256/palim_pvga1a_text_panning.v",
+    "rtl/profile256/palim_pvga1a_text_phase.v",
+    "rtl/profile256/palim_pvga1a_palette_ram.v",
+    "rtl/profile256/palim_pvga1a_ramdac.v"
+  ],
+  "derivatives": [
+    {
+      "path": "rtl/scalable/palim_pvga1a_video.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_video.v",
+      "baseline_sha256": "be3b79a840bd2f23dcdedbb6b19d8b21c5b881624273c3a6a7bee0c028324c5f",
+      "base_sha256": "59feea2de8505f379ce3c7c0c07c2c229f23a3a34e1c8b3653abaed271aa9448",
+      "sha256": "716d0641eb2ea21435a299ec6b965835d09f4a3cc0c69ec1e078fa33832201a0"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_color_host.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_color_host.v",
+      "baseline_sha256": "0808a8b89d94c5ff5774a56f1dd2dfd08b3340e264d11887badd65a1c39f0c90",
+      "base_sha256": "d279d060c03dfb7304bcb31325b325afe6b50b69c0d4a5b774d2b9df97d8a2fd",
+      "sha256": "d9abcb2f967e5d69cd4c872168228643f49b799bf53e2d1a3635658851d54403",
+      "previous_sha256": "c4ce02ff37bf817298182f2b439b00ee00bd99e1e0c387d08bcfefda05d73f7e"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_extension_host.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_extension_host.v",
+      "baseline_sha256": "a1d449b816f72902b2a85db0fdd5f1be3edc683b66b66e9c37cd0766ddef08a9",
+      "base_sha256": "8b35ba7b091b1a2a730dae32db73f07a91a1abd4889473cfaabd10e5c0f6a876",
+      "sha256": "b7c8cfc3a754345f806d59265e3d07fcfb7b28c76aaf75e1085d0ce03078d4a1",
+      "previous_sha256": "56ad7fa541037cbe7fe6d53ea7be6883dc9ff19cedfbd0a63e7749d34516760b"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_cpu_memory.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_cpu_memory.v",
+      "baseline_sha256": "f2a242f93eb2aff7dd6b6a6d8f53cc15f816a2d6a1646ae9c580dcf10d0bc4c5",
+      "base_sha256": "817a2de5d90b24cc58353880253c9f9118588220e9e06fa4adfc7748dd0ceda6",
+      "sha256": "558fed62eb8732c93ed806aa6cde68510038ef2ce34aa1812362ed9dfb8c3b26"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_cpu_window_decode.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_cpu_window_decode.v",
+      "baseline_sha256": "3bbcb07b6186bd3e48cdfa4dec811cefc3bf06d7712dc29eee4f64bd8ee46c1b",
+      "base_sha256": "cf3360db0c4104d8018e027bc70ced396907d3c466c3e265b68f2e63c76e4573",
+      "sha256": "cb46585ca122f471fd3394b179478caf107de13cd403dae0b0ba3224b61c7588"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_cpu_decode.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_cpu_decode.v",
+      "baseline_sha256": "2162d3c10bbfbdaebd76145b40923f7ed23bc53db714d9babcd0323339b39250",
+      "base_sha256": "67a1bc5bfc5e2e05fe101cdc0ca16fc94cb939ca5f9f394f330c673613e43b1d",
+      "sha256": "58a7656bcd96c8e2dec05aeef28800b8c50650e1e5f5c7c5d3b1059706549ad2"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_decoded_cpu_memory.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_decoded_cpu_memory.v",
+      "baseline_sha256": "40059f644aebb4bb370c6d8d34aa44cbda8f229bcd97d39ad32fb3fd181ea010",
+      "base_sha256": "08ea98b180d2b98298b34c434b63e058508f6814fe3685464aad4e00f60f2a94",
+      "sha256": "9382efd3e09e46184f9fdbd7ec4b72a4536e9d03f915fc15bccccfd81288a194"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_display_address.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_display_address.v",
+      "baseline_sha256": "6efb4fcbf07773a2712947c14413d00482af542347f772381eb9871228e116b6",
+      "base_sha256": "0c69ede6d9a003b7bb86e21cbc8949ec7cc086c8ef82ff8a85708c99a75f81c9",
+      "sha256": "34fe8f5bf892c6908216bf78863c0cf6b8ed11e4d0abf62395149efe9645acfb"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_graphics_engine.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_graphics_engine.v",
+      "baseline_sha256": "a852a4f93e0c2e8788d91a1136a8d24a9b09f097d29460dd72fa9b7cb1c7bc8d",
+      "base_sha256": "1288d176018df132d9c2e2dd0c37c6fe497fb9ea76e0ded4547d2be9c3897865",
+      "sha256": "381c736cb855c650d5d113e72f3cc1ad353a4f1603d9964d0d9cd6eb9fcc255c"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_graphics_scanout.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_graphics_scanout.v",
+      "baseline_sha256": "7fa35d9494c5e0b469ac13deca495407747627eb9c76760314c40240936ecaa0",
+      "base_sha256": "b9d0d0437443eff30e1be8a50e1438a5167f98720d409510cfdf01dd8a85f161",
+      "sha256": "87442561459fbe5c32244c337ad9fbfa597af6e97f05f1cbdccf5d2fa81b16e9"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_text_engine.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_text_engine.v",
+      "baseline_sha256": "caa24d78ff6ec5d8fd6af6e9e3c1659e17e1de4ce4b77843563f0ce570a6eb7d",
+      "base_sha256": "04773cd6d3eae0949c9307f4873ac2c5a2e90725c5abd8ccee6e318ddd9f99e7",
+      "sha256": "f5c6e9a22675b1b1894a9503068e8d4962f5b91eb82e2fd21d67d01127f488ba",
+      "previous_sha256": "809562aa8122104f00122743cb86d2f0c0b3e7392f370f46cd16d91d568dea91"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_text_plan.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_text_plan.v",
+      "baseline_sha256": "c2348088388ed3876173b7300b171679635fd9e4d8786e22d3790458fb8df57c",
+      "base_sha256": "045373d6cff4768f218f34b06ca3d841c0673bf792c5fff24ef99f8ea6adf5f0",
+      "sha256": "80165810adb1fad94e847acffd91741169e11eaf7a4647499963c3b3ee9e16ad"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_text_rows.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_text_rows.v",
+      "baseline_sha256": "51902d9bd67a8c1c51d71354874e249f92830422b1cc47672cae4b20f8aaf38d",
+      "base_sha256": "2979614bc001c4d167748f3ea5dc27c1ceb23330aad740481523614001b6ad6d",
+      "sha256": "926aa42e7011b7b551595550c81524322cefc44b1bdb7c9175a943dcd59a45d9",
+      "previous_sha256": "ded6e201029cd98690504bdfe90cb9503d0db4274ee666bdd5184d349fe7c898"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_video_port.sv",
+      "derived_from": "rtl/profile256/palim_pvga1a_video_port.sv",
+      "baseline_sha256": "574876dd0243084a19dd2c94d69c446f4ae14e1c6950600e71f01e9cfd650275",
+      "base_sha256": "5c03e911a5a20dbb3e7d2bc19aca4fa115f3f5bb2c5f620340f8b0aea1add128",
+      "sha256": "a172de63386558d66974b8db7d33e89d9fb446451a2435d8441ef2d7a90af888",
+      "previous_sha256": "e9a754a40719dc195fca452992ef1de0ea5a0e3431b4c36942a6794b58475395"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_video_gather.sv",
+      "derived_from": "rtl/profile256/palim_pvga1a_video_gather.sv",
+      "baseline_sha256": "3e1be57b652a7fb6fed1e7906a38df592d736a7eb39f5d7c03bdfd75f32e2525",
+      "base_sha256": "5c83de2b9861493714c14f7e1f29539c32d8c8c2c3c0565ca1f3e87543c217bd",
+      "sha256": "2c83baee94780d02eb61de141008dab621c702f5355e1e5628467ade1f7b99b0",
+      "previous_sha256": "76f60c5e1555d798108c6f6e91fb90b3ebe970c2113800568864feee6cf4d736"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_vram_bram.v",
+      "derived_from": "rtl/profile256/palim_pvga1a_vram_bram.v",
+      "baseline_sha256": "e88cd1c6707481e9f2d82ae9e3f83d93d125cb3fd4bd1e959b7eb307a8578335",
+      "base_sha256": "88690b64a725007eb80a72dd33c68710828ff3d464af7499d8fa36597524b262",
+      "sha256": "76040874b54422c7f0951510715622dda14264a1eed26b7a937e74082d3a2904"
+    }
+  ],
+  "profiles": {
+    "256": {
+      "memory_bytes": 262144,
+      "plane_address_bits": 16,
+      "top": "palim_pvga1a_video",
+      "backend": "palim_pvga1a_vram_bram"
+    },
+    "512": {
+      "memory_bytes": 524288,
+      "plane_address_bits": 17,
+      "top": "palim_pvga1a_video",
+      "backend": "palim_pvga1a_vram_bram"
+    },
+    "1024": {
+      "memory_bytes": 1048576,
+      "plane_address_bits": 18,
+      "top": "palim_pvga1a_video",
+      "backend": "palim_pvga1a_vram_bram"
+    }
+  },
+  "rebaseline": {
+    "date": "2026-11-20",
+    "record": "validation/rebaseline-2026-11-20.json"
+  },
+  "rename": {
+    "date": "2026-11-20",
+    "previous_commit": "a9a7eaa02ae6ef6060cae08c495daa35613b8106",
+    "record": "verification/rename-20261120.json"
+  },
+  "changes": [
+    {
+      "date": "2026-11-21",
+      "previous_commit": "fc95b9b4ffda15c0e251b83330ba27667da44642",
+      "record": "verification/datasheet-corrections-20261121.json"
+    },
+    {
+      "date": "2026-11-28",
+      "previous_commit": "736acae5c07ca18a2b2dc909e02ddfbd92fef24c",
+      "record": "verification/pixel-hold-20261128.json"
+    },
+    {
+      "date": "2026-11-28",
+      "previous_commit": "7d3b81cb582ff07bd884ce913f65e1e7eed15f90",
+      "record": "verification/external-dot-enable-20261128.json"
+    },
+    {
+      "date": "2026-11-28",
+      "previous_commit": "30765ed06c211ec70b6ab84c7a512d8fbbc24726",
+      "record": "verification/status-from-registers-20261128.json"
+    },
+    {
+      "date": "2026-11-28",
+      "previous_commit": "4f46e3eeb687b40919417f529c52e50eb53656eb",
+      "record": "verification/crt-interrupt-20261128.json"
+    },
+    {
+      "date": "2026-11-28",
+      "previous_commit": "fb96476f69ef33b740c4fc1b0361b43aed5a52ff",
+      "record": "verification/monitor-detect-20261128.json"
+    },
+    {
+      "date": "2026-11-28",
+      "previous_commit": "775ffd1a77e86a5b74fc04eed059877b62d5aa86",
+      "record": "verification/scan-config-20261128.json"
+    },
+    {
+      "date": "2026-11-29",
+      "previous_commit": "710eccb60836ed22de4055ff0e1b10fc97bca3ca",
+      "record": "verification/status-phase-and-border-20261129.json"
+    },
+    {
+      "date": "2026-12-05",
+      "previous_commit": "9aa6fa8f4d13733d3fed3972ea9792d3af1c59dc",
+      "record": "verification/addressing-only-capacity-20261205.json"
+    },
+    {
+      "date": "2026-12-07",
+      "previous_commit": "e40207423de1cd3bad8c6d71c1ea7cf1302e9a85",
+      "record": "verification/pr0-window-relative-20261207.json"
+    },
+    {
+      "date": "2026-12-17",
+      "previous_commit": "44a5f620a1684b02762ff902135b841c4d2ac171",
+      "record": "verification/cleanup-20261217.json"
+    },
+    {
+      "date": "2026-12-21",
+      "previous_commit": "d22c419d5c0c33a1df0a6f8bbd35975c0469c135",
+      "record": "verification/iverilog-mda-20261221.json"
+    },
+    {
+      "date": "2026-12-22",
+      "previous_commit": "8280eb9ef9a562f46ce47e32292df52f6ac7ecf1",
+      "record": "verification/compact-host-20261222.json"
+    },
+    {
+      "date": "2026-12-24",
+      "previous_commit": "03048a1edba1c4dfcea9f27de184f3193c3cf56f",
+      "record": "verification/pins-and-window-20261224.json"
+    },
+    {
+      "date": "2026-12-25",
+      "previous_commit": "606ff1f58262395030942d3752719800bab0ba9a",
+      "record": "verification/chain4-banks-20261225.json"
+    },
+    {
+      "date": "2026-12-25",
+      "previous_commit": "fd6cd4f3cfc494ae2278b80320294179f8c7ecae",
+      "record": "verification/panning-inside-line-20261225.json"
+    },
+    {
+      "date": "2026-12-25",
+      "previous_commit": "167e42094b8ee65dfbbb123e0d8fde87af2cd54d",
+      "record": "verification/panning-values-20261225.json"
+    },
+    {
+      "date": "2026-12-26",
+      "previous_commit": "012d3bc5b704520cde165e4507c66e377f3f24a4",
+      "record": "verification/crtc-index-20261226.json"
+    }
+  ]
+}

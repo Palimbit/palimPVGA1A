@@ -1,0 +1,164 @@
+{
+  "schema": "palimbit-component-validation-v1",
+  "date": "2026-11-20",
+  "scope": "After the rename to palim_pvga1a_* and the GPL-3.0-or-later headers; no logic change. Simulation and elaboration only.",
+  "verilator_version": "Verilator 5.050 2026-07-01",
+  "previous_commit": "a9a7eaa02ae6ef6060cae08c495daa35613b8106",
+  "passed": true,
+  "results": {
+    "tools/check_profile.py": "pass: 49 RTL and 2 test files match; 24 of 48 extracted sources unchanged from extraction until the rename",
+    "tools/test_profile.py": {
+      "result": "pass",
+      "text_profiles": 13,
+      "graphics_frames": 12,
+      "graphics_pixels": 2384000
+    },
+    "tools/check_capacity_elaboration.py": "pass: six valid elaborations, six invalid capacity/width combinations rejected",
+    "tools/test_memory_profiles.py": {
+      "result": "pass",
+      "suites": [
+        "memory",
+        "video",
+        "transport"
+      ],
+      "profiles": [
+        {
+          "capacity_KiB": 256,
+          "text_profiles": 13,
+          "graphics_frames": 12,
+          "graphics_pixels": 2384000,
+          "host_transactions": 524602,
+          "transport_checks": 6
+        },
+        {
+          "capacity_KiB": 512,
+          "text_profiles": 14,
+          "graphics_frames": 24,
+          "graphics_pixels": 4560000,
+          "host_transactions": 1196881,
+          "transport_checks": 21
+        },
+        {
+          "capacity_KiB": 1024,
+          "text_profiles": 14,
+          "graphics_frames": 36,
+          "graphics_pixels": 6608000,
+          "host_transactions": 2245964,
+          "transport_checks": 36
+        }
+      ],
+      "total_text_profiles": 41,
+      "total_graphics_frames": 72,
+      "total_graphics_pixels": 13552000
+    },
+    "tools/test_options.py": {
+      "baseline": {
+        "text_profiles": 13,
+        "graphics_frames": 12,
+        "graphics_pixels": 2384000,
+        "parameters": {},
+        "compared_clock_cycles": 23612300,
+        "compared_output_bits": 129,
+        "mismatches": 0,
+        "reference_commit": "6d6241c9ea016c020a88f0cfcac8cbda8f896360",
+        "reference_top": "pcs86_mister_video"
+      },
+      "rename": {
+        "text_profiles": 13,
+        "graphics_frames": 12,
+        "graphics_pixels": 2384000,
+        "parameters": {
+          "SHARED_RASTER": "1",
+          "SPLIT_ROW_CACHE": "1",
+          "WINDOW_RAM_DELAY": "1",
+          "PR1_ADDRESSING_ONLY": "1",
+          "PR0_SEVEN_BIT_OFFSET": "1",
+          "LOCKED_PR_READABLE": "1",
+          "RESET_PR5_STATUS": "4",
+          "TEXT_MDA": "1",
+          "REGISTERED_POSITION": "1",
+          "PRIME_BOTH_ROW_BANKS": "1",
+          "ROW_CACHE_RAM_STYLE": "\"M9K, no_rw_check\"",
+          "DOT_CLOCK_NUMERATOR": "5035",
+          "DOT_CLOCK_DENOMINATOR": "5664"
+        },
+        "compared_clock_cycles": 23783924,
+        "compared_output_bits": 129,
+        "mismatches": 0,
+        "reference_commit": "a9a7eaa02ae6ef6060cae08c495daa35613b8106",
+        "reference_top": "pcs86_mister_video",
+        "reference_parameters": "the same"
+      },
+      "neutral": {
+        "text_profiles": 13,
+        "graphics_frames": 12,
+        "graphics_pixels": 2384000,
+        "parameters": {
+          "SHARED_RASTER": 1,
+          "SPLIT_ROW_CACHE": 1,
+          "WINDOW_RAM_DELAY": 1
+        },
+        "compared_clock_cycles": 23612300,
+        "compared_output_bits": 129,
+        "mismatches": 0
+      },
+      "control": {
+        "parameters": {
+          "REGISTERED_POSITION": 1
+        },
+        "mismatch_detected": true,
+        "first_mismatch_cycle": 68329
+      },
+      "registers": {
+        "default": {
+          "parameters": {},
+          "transactions": 627
+        },
+        "enabled": {
+          "parameters": {
+            "PR1_ADDRESSING_ONLY": 1,
+            "PR0_SEVEN_BIT_OFFSET": 1,
+            "LOCKED_PR_READABLE": 1,
+            "RESET_PR5_STATUS": 10
+          },
+          "transactions": 1134
+        }
+      },
+      "options": {
+        "text_profiles": 13,
+        "graphics_frames": 12,
+        "graphics_pixels": 2384000,
+        "parameters": {
+          "SHARED_RASTER": "1",
+          "SPLIT_ROW_CACHE": "1",
+          "WINDOW_RAM_DELAY": "1",
+          "PR1_ADDRESSING_ONLY": "1",
+          "PR0_SEVEN_BIT_OFFSET": "1",
+          "LOCKED_PR_READABLE": "1",
+          "RESET_PR5_STATUS": "4",
+          "TEXT_MDA": "1",
+          "REGISTERED_POSITION": "1",
+          "PRIME_BOTH_ROW_BANKS": "1",
+          "ROW_CACHE_RAM_STYLE": "\"M9K, no_rw_check\"",
+          "DOT_CLOCK_NUMERATOR": "5035",
+          "DOT_CLOCK_DENOMINATOR": "5664"
+        }
+      }
+    },
+    "tools/test_monitor_sense.py": "not run: Icarus Verilog was not available"
+  },
+  "comparison_with_previous_commit": {
+    "simulation_logs": "The simulation logs of test_profile, test_memory_profiles (nine runs) and the baseline, neutral, registers and options jobs of test_options are identical to those of the same tools run on the previous commit, apart from the Verilator timing report and the testbench module name.",
+    "token_streams": "For the 76 RTL and test files, the token stream of the previous commit with the recorded identifier map applied equals the current token stream; only comments and 216 identifier tokens differ.",
+    "lockstep": "test_options jobs baseline (defaults, against the commit before the options) and rename (every option on both sides, against the previous commit): no mismatch on 129 output bits."
+  },
+  "lint": "Verilator --lint-only elaborates the 256 KiB top and memory, the top with the options, the capacity top and memory, both monitor-sense tops, the regression fixture and the register fixture with no error; 43 to 61 width and style warnings per configuration, as before, not cleaned.",
+  "monitor_sense_substitute": "tests/monitor_sense_tb.sv was compiled and run with Verilator instead of Icarus Verilog: 12 vectors pass with COLOR_LOAD=7 and the run with COLOR_LOAD=0 fails as intended. This is not the recorded tool run.",
+  "not_done": [
+    "tools/test_monitor_sense.py (needs Icarus Verilog)",
+    "Synthesis, fit or timing of any configuration or option",
+    "Any test on a board"
+  ],
+  "physical_hardware_validated": false,
+  "firmware_used": false
+}

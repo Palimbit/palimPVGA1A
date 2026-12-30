@@ -1,0 +1,109 @@
+{
+  "schema": "pvga-monitor-load-overlay-v1",
+  "base_commit": "a2d403cb4472f3f5119d07c7ca57a61de9f60377",
+  "status": "simulation-qualified-not-physically-accepted",
+  "new_helper_license": "GPL-3.0-or-later, as the whole component since 2026-11-20",
+  "replacement_wrappers": {
+    "rtl/profile256/palim_pvga1a_video.v": "rtl/monitor/palim_pvga1a_video.v",
+    "rtl/scalable/palim_pvga1a_video.v": "rtl/monitor/palim_pvga1a_video_scalable.v"
+  },
+  "files_sha256": {
+    "rtl/monitor/palim_pvga1a_video.v": "a527c3c866897f753d3a6b803ac48518fb503a609fbe01e72d264b6cb2a23c06",
+    "rtl/monitor/palim_pvga1a_video_scalable.v": "8311794d7c529c42b71c626d88380ba4170c87062ad80a38e0c0b768a988533d",
+    "rtl/monitor/palim_pvga1a_monitor_sense.v": "53d13031b3e2e91974715ca44e8ceb4f51e32c88c9a1c456fc69e5ca7fd6e099",
+    "tests/monitor_sense_tb.sv": "f8fd615a23075bb221600dd098bd6357d0fcf7bc6d83e962a092316c8ab06cfc",
+    "doc/keen-monitor-sense.md": "0a240a994be196eb5fde535f8245c8db283ae03ad22622217e2539ddd7ecffc3",
+    "rtl/monitor/palim_pvga1a_monitor_detect.v": "fbecfc95a32f75f4905329b185ab0b86a51717d69bd96fecb52989a43040ce8e"
+  },
+  "rebaseline": {
+    "date": "2026-11-20",
+    "record": "validation/rebaseline-2026-11-20.json",
+    "note": "Wrapper hashes follow the option merge; validation/monitor-sense.json is the receipt for the previous hashes."
+  },
+  "rename": {
+    "date": "2026-11-20",
+    "previous_commit": "a9a7eaa02ae6ef6060cae08c495daa35613b8106",
+    "record": "verification/rename-20261120.json",
+    "note": "Paths and hashes follow the rename; validation/monitor-sense.json keeps the names and hashes of its date."
+  },
+  "changes": [
+    {
+      "date": "2026-11-21",
+      "previous_commit": "fc95b9b4ffda15c0e251b83330ba27667da44642",
+      "record": "verification/datasheet-corrections-20261121.json",
+      "note": "Wrapper hashes follow the datasheet corrections; the monitor sense itself is unchanged."
+    },
+    {
+      "date": "2026-11-28",
+      "previous_commit": "736acae5c07ca18a2b2dc909e02ddfbd92fef24c",
+      "record": "verification/pixel-hold-20261128.json",
+      "note": "Wrapper hashes follow the pixel-period hold; the monitor sense itself is unchanged."
+    },
+    {
+      "date": "2026-11-28",
+      "previous_commit": "7d3b81cb582ff07bd884ce913f65e1e7eed15f90",
+      "record": "verification/external-dot-enable-20261128.json",
+      "note": "Wrapper hashes follow the external dot enable; the monitor sense itself is unchanged."
+    },
+    {
+      "date": "2026-11-28",
+      "previous_commit": "30765ed06c211ec70b6ab84c7a512d8fbbc24726",
+      "record": "verification/status-from-registers-20261128.json",
+      "note": "Wrapper hashes follow STATUS_FROM_REGISTERS; the monitor sense itself is unchanged."
+    },
+    {
+      "date": "2026-11-28",
+      "previous_commit": "4f46e3eeb687b40919417f529c52e50eb53656eb",
+      "record": "verification/crt-interrupt-20261128.json",
+      "note": "Wrapper hashes follow the vertical retrace interrupt; the monitor sense itself is unchanged."
+    },
+    {
+      "date": "2026-11-28",
+      "previous_commit": "fb96476f69ef33b740c4fc1b0361b43aed5a52ff",
+      "record": "verification/monitor-detect-20261128.json",
+      "note": "Wrapper hashes follow MONITOR_DETECT_INPUT and Feature Control; rtl/monitor/palim_pvga1a_monitor_detect.v is the new board-side adapter; the monitor sense itself is unchanged."
+    },
+    {
+      "date": "2026-11-28",
+      "previous_commit": "775ffd1a77e86a5b74fc04eed059877b62d5aa86",
+      "record": "verification/scan-config-20261128.json",
+      "note": "Wrapper hashes follow the scan_config output; the monitor sense itself is unchanged."
+    },
+    {
+      "date": "2026-11-29",
+      "previous_commit": "710eccb60836ed22de4055ff0e1b10fc97bca3ca",
+      "record": "verification/status-phase-and-border-20261129.json",
+      "note": "Wrapper hashes follow the status restart at the engine start and scan_config bit 72; the monitor sense itself is unchanged."
+    },
+    {
+      "date": "2026-12-17",
+      "previous_commit": "44a5f620a1684b02762ff902135b841c4d2ac171",
+      "record": "verification/cleanup-20261217.json",
+      "note": "Comment-only release cleanup of the wrappers; the monitor sense logic is unchanged. files_sha256 of rtl/monitor/palim_pvga1a_video_scalable.v was not updated when commits e402074 and 15b5fb6 changed that file; its before_sha256 in this record is the hash at 44a5f62, and the overlay now holds the current hash."
+    },
+    {
+      "date": "2026-12-22",
+      "previous_commit": "8280eb9ef9a562f46ce47e32292df52f6ac7ecf1",
+      "record": "verification/compact-display-20261222.json",
+      "note": "Wrapper hashes follow COMPACT_DISPLAY; the monitor sense itself is unchanged."
+    },
+    {
+      "date": "2026-12-22",
+      "previous_commit": "8280eb9ef9a562f46ce47e32292df52f6ac7ecf1",
+      "record": "verification/compact-host-20261222.json",
+      "note": "Wrapper hashes follow COMPACT_HOST; the monitor sense itself is unchanged."
+    },
+    {
+      "date": "2026-12-22",
+      "previous_commit": "081cb0fb42e2b1e08b93badb825d720782763ade",
+      "record": "verification/compact-area-merge-20261222.json",
+      "note": "Wrapper hashes follow both options; the monitor sense itself is unchanged."
+    },
+    {
+      "date": "2026-12-24",
+      "previous_commit": "03048a1edba1c4dfcea9f27de184f3193c3cf56f",
+      "record": "verification/pins-and-window-20261224.json",
+      "note": "ds16_n and sfdbk_n; memory map 00 served in full; interrupt at the end of the vertical display; Feature Control bit 3."
+    }
+  ]
+}

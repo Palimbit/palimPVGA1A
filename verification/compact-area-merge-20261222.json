@@ -1,0 +1,76 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-12-22",
+  "previous_commit": "081cb0fb42e2b1e08b93badb825d720782763ade",
+  "merged_commit": "3b8b25aca3b0387e8d8bac0bb6a7e487125ea5a8",
+  "merged_record": "verification/compact-host-20261222.json",
+  "summary": "COMPACT_HOST joins COMPACT_DISPLAY. The files of the host side change as its own record says; the two tops carry both options. With COMPACT_HOST=1 the engine stops on the change flag of the host side; with COMPACT_DISPLAY=1 alone, on the flag kept by the top.",
+  "files": [
+    {
+      "path": "rtl/profile256/palim_pvga1a_attribute_regs.v",
+      "before_sha256": "47b432d3f651ccdd80c5d545f0d7e59dcb965da14c22e4a8f2d276c9b34e9980",
+      "after_sha256": "8a5b70cf4a062ed2ecbf00e12e7f0b28988117e8909a0158bbcbfd9e1db6d6d3"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_color_host.v",
+      "before_sha256": "60de6c8b1ab746ce144481713d6049cc4ca70d7d3fbf50b1f566712ab01ab9fc",
+      "after_sha256": "96a29b1d696544133967fb60d8ca3b992a8ef61115e9142fe1cfdd9c7675b263"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_extension_host.v",
+      "before_sha256": "b78090b90200dfcbccb0f7c3496160d8950be311fcaae41e425eb0380b4d8afb",
+      "after_sha256": "8b35ba7b091b1a2a730dae32db73f07a91a1abd4889473cfaabd10e5c0f6a876"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_video.v",
+      "before_sha256": "eb70de14b33b09f3c965d58b34e2fb0375653acebceb410ad8caf142ffd7e51c",
+      "after_sha256": "293756cf96efcd3679f74cf7a0c22ed622dc52d0a229f6c006f8e9118e8529ab"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_graphics_regs.v",
+      "before_sha256": "33f3fbb8bd21986152005de27903733023903d91ef547a5ace265232d0bb99fd",
+      "after_sha256": "f1302c32006c001b9cd26a0dd34ddfdb695aa602f8b6394177cb9b40df963c12"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_crtc_regs.v",
+      "before_sha256": "f364cfe921d17d91c1386a36214da9c42dfaa96abdebc77865ebfcd2cda24a2e",
+      "after_sha256": "8f1c585d26e8cf421ff4380b54a6da06ac906b8f79193ff35620ddd36dc0527d"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_extension_regs.v",
+      "before_sha256": "6aed98136aea2f81fadc99998d87cd637946020038b776e3278b545a91937266",
+      "after_sha256": "9dec89de753de7f71355813dd72b42fcc085096a19be5ad6418bff9b1fac9a58"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_misc_output.v",
+      "before_sha256": "d4a971515f51dca88e6b735d5e5a91c89cfec4e9180b2af8dd88d52444b70b20",
+      "after_sha256": "83645903fc2851d194c3c62af5d2c8f49ab0d7cebfb0c19aa90bdc92e81c9892"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_sequencer_regs.v",
+      "before_sha256": "ad829a305f398c2d41230cfa078d632d794e9c7a0fa13507035a94c125697b91",
+      "after_sha256": "7d2ad6481cb929b1240975d6a8c9502c459b2b93f9f72ed27b4d44fa8c0af828"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_palette_ram.v",
+      "before_sha256": "bdc532e1033566fcbc98bc03ce7c0961c5d9f709df0740c7256cba23e3a283d3",
+      "after_sha256": "a99b0e604a1710bfc07ff5d3bb8f1a19a7b85f68cc34da34e24e7d1b5334ea9d"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_ramdac.v",
+      "before_sha256": "5d8c75fd4659d0ee6143b2a5ddaa5f9af41fba4640fad64ffd9ab393fcb66830",
+      "after_sha256": "20e361026b1e303c6822e59567e68d5f65bb740b4ad2dc9e4d0381ddef716e2f"
+    },
+    {
+      "path": "rtl/monitor/palim_pvga1a_video.v",
+      "before_sha256": "4a9ff9c1ac6b5b29c09df13350296f36ece1b2ceb277e147db18bfd4bfa7a042",
+      "after_sha256": "c4ef5c61a9bfae7724d931856ae19592ce5637d3fbcac52310fefa3f8afa9d4e"
+    }
+  ],
+  "added_files": [
+    "tests/compact_host_tb.sv",
+    "tools/test_compact_host.py",
+    "verification/compact-host-20261222.json"
+  ],
+  "results": {}
+}

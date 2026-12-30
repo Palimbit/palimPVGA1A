@@ -1,0 +1,56 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-12-25",
+  "previous_commit": "606ff1f58262395030942d3752719800bab0ba9a",
+  "files": [
+    {
+      "path": "README.md",
+      "before_sha256": "78804f2e32268e058d79f1f2416dbdca34aeb146dc6e105eb737402189d1527e",
+      "after_sha256": "2152df5df700fe322913a74238a37a2a5eb14bb9104d9bdb0bbb777776314184"
+    },
+    {
+      "path": "docs/memory-profiles.md",
+      "before_sha256": "de1a88495b9f4461b224c2a682b213373f239254f4acaaf1d1f87375290f02b7",
+      "after_sha256": "c3188bb0fc9cae2bd1724ffc5cef9bc1e8a1a4c01ab316caf35e8bfa3798bc4e"
+    },
+    {
+      "path": "docs/options.md",
+      "before_sha256": "93fb11fb8b381a98f2a9eca3a7b3c633f5832863480819fc75d43ae362499c85",
+      "after_sha256": "5124a276a988e1652d848a1c17dcfa9ae3f7abdb9ca89fd3053a971ccf706fe7"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_cpu_decode.v",
+      "before_sha256": "3e210a25fae553ecc84753b478de7a25e1455b896476d052ea8353fb1a09f15c",
+      "after_sha256": "67a1bc5bfc5e2e05fe101cdc0ca16fc94cb939ca5f9f394f330c673613e43b1d"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_display_address.v",
+      "before_sha256": "d384abee50629c44e3a0d7a9c765013641f301b4912de87dc703d506a52def07",
+      "after_sha256": "0c69ede6d9a003b7bb86e21cbc8949ec7cc086c8ef82ff8a85708c99a75f81c9"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_cpu_decode.v",
+      "before_sha256": "fee17ab5d2b3664ef773ee167c954c87017d1555ca91ce3a51cded9342e816d8",
+      "after_sha256": "58a7656bcd96c8e2dec05aeef28800b8c50650e1e5f5c7c5d3b1059706549ad2"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_display_address.v",
+      "before_sha256": "6c2048780b877dce5208221ca659498e36f22efa7cc4b1a10071c60f981839ee",
+      "after_sha256": "34fe8f5bf892c6908216bf78863c0cf6b8ed11e4d0abf62395149efe9645acfb"
+    }
+  ],
+  "added_files": [
+    {
+      "path": "docs/chain4-banks-20261225.md",
+      "sha256": "6af9caabfe2c8852607dfea393638e7d8d0ffca26a657babd2e04d2828ab97ec"
+    },
+    {
+      "path": "tests/chain4_banks_tb.sv",
+      "sha256": "01a58774da4c463dc08ab75d772ca6648c9807c7529a4bbf596f252cd36bba9d"
+    },
+    {
+      "path": "tools/test_chain4_banks.py",
+      "sha256": "830747dde28f4d6083e1ac48e02d08229d13fdb021c248a7ffdb223b1590aa62"
+    }
+  ]
+}

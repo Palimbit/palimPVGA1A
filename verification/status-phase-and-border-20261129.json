@@ -1,0 +1,43 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-11-29",
+  "previous_commit": "710eccb60836ed22de4055ff0e1b10fc97bca3ca",
+  "files": [
+    {
+      "path": "rtl/profile256/palim_pvga1a_video.v",
+      "before_sha256": "8e015c82b0eafe9fff60bf0eb13ac3ae916241916c4ef88efb591c16f8436995",
+      "after_sha256": "cc5d7034c2ccec71a3d952669b16db05fd32a79224ed896f8d7d14b434d62ff3"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_video.v",
+      "before_sha256": "d7d7dff875d215d753a08a088bee74afa382367f7f623ac5c23379733c455648",
+      "after_sha256": "151dd442618e01a0487bc18505f58fe358398550c63f0250b1c8a36f8a2966ea"
+    },
+    {
+      "path": "rtl/monitor/palim_pvga1a_video.v",
+      "before_sha256": "80f36aa64b499e81f755aae1cc7583f3b29328eec6e49a4e779bf983dc3a683b",
+      "after_sha256": "d281ed5c1d9e51693d7559edd3e3bd146e00a78a042d6f4fb46931c81c77e7e6"
+    },
+    {
+      "path": "rtl/monitor/palim_pvga1a_video_scalable.v",
+      "before_sha256": "fabcf08fb35dc25d6daf5513ffa4a55fee02c523429840439ee001447bde05bd",
+      "after_sha256": "10b4042f518ad0ed5f3fafbf4ba5bea37ae76136652be98cf0111ff9551f0c01"
+    },
+    {
+      "path": "tests/scan_config_check.sv",
+      "before_sha256": "e25506b8b1fc9ae7ae26dec7cbd19379f6bc1b93763468261b5e8e028f78629f",
+      "after_sha256": "ead5addff08558938dc0c18cab3b20a8e0ec5cfdf56c9a1917426457c901e3ab"
+    },
+    {
+      "path": "tools/test_scan_config.py",
+      "before_sha256": "5173b260dbd480a5ea8bdb1c253190ccd269c33533c7d27baf7fe45500b70a6a",
+      "after_sha256": "01e16443b9355ebf7cfccfefdd142eaae412660bd805e806e98e5aacb753f646"
+    },
+    {
+      "path": "tools/test_status_registers.py",
+      "before_sha256": "81fa465668aa742f6c289b30143e7918974217a3a8486a64dd76a594b820e64c",
+      "after_sha256": "d88d6d2eaa8f5592602871999d17b7775583c543e69a4652092d5be396fa6e09"
+    }
+  ],
+  "added_files": []
+}

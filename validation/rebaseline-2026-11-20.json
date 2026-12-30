@@ -1,0 +1,567 @@
+{
+  "schema": "pvga1a-rebaseline-v1",
+  "date": "2026-11-20",
+  "previous_commit": "6d6241c9ea016c020a88f0cfcac8cbda8f896360",
+  "reason": "The owner lifted the rule that rtl/profile256 is immutable byte for byte so that every machine core uses one source. The adaptations carried privately by a small Cyclone IV machine core (21 of its 48 files differed) were merged: each is either applied to every core as an output-preserving rewrite, or placed behind a parameter or macro whose default is the previous behaviour.",
+  "scope": "Source merge and simulation only. No synthesis, fit, timing or physical-board result. Consumers pin earlier commits and were not changed.",
+  "options": {
+    "PR1_ADDRESSING_ONLY": 0,
+    "PR0_SEVEN_BIT_OFFSET": 0,
+    "LOCKED_PR_READABLE": 0,
+    "RESET_PR5_STATUS": "4'h0",
+    "TEXT_MDA": 0,
+    "SHARED_RASTER": 0,
+    "SPLIT_ROW_CACHE": 0,
+    "ROW_CACHE_RAM_STYLE": "M10K",
+    "WINDOW_RAM_DELAY": 0,
+    "WINDOW_RAM_STYLE": "M9K",
+    "REGISTERED_POSITION": 0,
+    "PRIME_BOTH_ROW_BANKS": 0,
+    "DOT_CLOCK_NUMERATOR": 1007,
+    "DOT_CLOCK_DENOMINATOR": 1125,
+    "macro PVGA1A_DSP_MULTIPLIERS": "undefined",
+    "documentation": "docs/options.md"
+  },
+  "left_out": [],
+  "capacity_overrides": "Every change was propagated to the rtl/scalable override of the same file, except PR1_ADDRESSING_ONLY: the capacity profiles check PR1 against the installed memory and store PR1=1x organizations by raw MA, so their top refuses that option at elaboration.",
+  "baseline_before_change": {
+    "commit": "6d6241c",
+    "tools/check_profile.py": "pass",
+    "tools/test_profile.py": "pass",
+    "tools/check_capacity_elaboration.py": "pass",
+    "tools/test_memory_profiles.py": "pass (256/512/1024 KiB; memory, video, transport)",
+    "tools/test_monitor_sense.py": "not run: no permitted Icarus Verilog installation in this session"
+  },
+  "results_after_change": {
+    "tools/test_profile.py (defaults, test files unchanged)": {
+      "result": "pass",
+      "text_profiles": 13,
+      "graphics_pixels": 2384000,
+      "simulation_log": "identical to the run on the previous commit except source path and wall time"
+    },
+    "tools/test_options.py": {
+      "baseline": {
+        "text_profiles": 13,
+        "graphics_frames": 12,
+        "graphics_pixels": 2384000,
+        "parameters": {},
+        "compared_clock_cycles": 23612300,
+        "compared_output_bits": 129,
+        "mismatches": 0,
+        "reference_commit": "6d6241c9ea016c020a88f0cfcac8cbda8f896360"
+      },
+      "neutral": {
+        "text_profiles": 13,
+        "graphics_frames": 12,
+        "graphics_pixels": 2384000,
+        "parameters": {
+          "SHARED_RASTER": 1,
+          "SPLIT_ROW_CACHE": 1,
+          "WINDOW_RAM_DELAY": 1
+        },
+        "compared_clock_cycles": 23612300,
+        "compared_output_bits": 129,
+        "mismatches": 0
+      },
+      "control": {
+        "parameters": {
+          "REGISTERED_POSITION": 1
+        },
+        "mismatch_detected": true,
+        "first_mismatch_cycle": 68329
+      },
+      "registers": {
+        "default": {
+          "parameters": {},
+          "transactions": 627
+        },
+        "enabled": {
+          "parameters": {
+            "PR1_ADDRESSING_ONLY": 1,
+            "PR0_SEVEN_BIT_OFFSET": 1,
+            "LOCKED_PR_READABLE": 1,
+            "RESET_PR5_STATUS": 10
+          },
+          "transactions": 1134
+        }
+      },
+      "options": {
+        "text_profiles": 13,
+        "graphics_frames": 12,
+        "graphics_pixels": 2384000,
+        "parameters": {
+          "SHARED_RASTER": "1",
+          "SPLIT_ROW_CACHE": "1",
+          "WINDOW_RAM_DELAY": "1",
+          "PR1_ADDRESSING_ONLY": "1",
+          "PR0_SEVEN_BIT_OFFSET": "1",
+          "LOCKED_PR_READABLE": "1",
+          "RESET_PR5_STATUS": "4",
+          "TEXT_MDA": "1",
+          "REGISTERED_POSITION": "1",
+          "PRIME_BOTH_ROW_BANKS": "1",
+          "ROW_CACHE_RAM_STYLE": "\"M9K, no_rw_check\"",
+          "DOT_CLOCK_NUMERATOR": "5035",
+          "DOT_CLOCK_DENOMINATOR": "5664"
+        }
+      }
+    },
+    "tools/check_capacity_elaboration.py": {
+      "result": "pass",
+      "cases": 12
+    },
+    "tools/test_memory_profiles.py (defaults)": {
+      "result": "pass",
+      "capacities_KiB": [
+        256,
+        512,
+        1024
+      ],
+      "suites": [
+        "memory",
+        "video",
+        "transport"
+      ],
+      "jobs": 27
+    },
+    "tools/test_memory_profiles.py (options)": {
+      "result": "pass",
+      "capacities_KiB": [
+        256,
+        512
+      ],
+      "suites": [
+        "video"
+      ],
+      "options": {
+        "SHARED_RASTER": "1",
+        "PR0_SEVEN_BIT_OFFSET": "1",
+        "LOCKED_PR_READABLE": "1",
+        "RESET_PR5_STATUS": "4",
+        "TEXT_MDA": "1",
+        "REGISTERED_POSITION": "1",
+        "PRIME_BOTH_ROW_BANKS": "1",
+        "SPLIT_ROW_CACHE": "1",
+        "WINDOW_RAM_DELAY": "1"
+      }
+    },
+    "monitor wrappers": "Both wrappers elaborate with Verilator, with defaults and with options; the Icarus part of tools/test_monitor_sense.py was not run and validation/monitor-sense.json remains the receipt for the previous wrapper hashes."
+  },
+  "universal_rewrites_random_lockstep": {
+    "tool": "scratch harness, not committed",
+    "modules": "display skew, retrace delay, blanking (both shift policies and the runtime form), pan/load serializer, visibility window (register and RAM forms), delay-line warm-up",
+    "reference": "commit 6d6241c",
+    "compared_clock_cycles": 3844152,
+    "mismatches": 0,
+    "stimulus": "random geometry, enables, resets and mid-frame register changes"
+  },
+  "comparison_with_the_private_copy": {
+    "reference": "Vendor copy of the 48 profile256 files in the consumer repository at revision 782dd8f35d5703f9a0b017144193fff688a704ab; hashes below.",
+    "method": "Lockstep simulation: both designs receive the stimulus of the authored regression and every output is compared on every clock. Not a formal proof and not a synthesis comparison.",
+    "generic_top": {
+      "tool": "tools/test_options.py --jobs reference",
+      "parameters": {
+        "PR1_ADDRESSING_ONLY": "1",
+        "PR0_SEVEN_BIT_OFFSET": "1",
+        "LOCKED_PR_READABLE": "1",
+        "REGISTERED_POSITION": "1",
+        "PRIME_BOTH_ROW_BANKS": "1",
+        "SPLIT_ROW_CACHE": "1",
+        "WINDOW_RAM_DELAY": "1",
+        "DOT_CLOCK_NUMERATOR": "5035",
+        "DOT_CLOCK_DENOMINATOR": "5664"
+      },
+      "compared_clock_cycles": 23783924,
+      "compared_output_bits": 129,
+      "mismatches": 0,
+      "text_profiles": 13,
+      "graphics_pixels": 2384000,
+      "note": "Both sides under pcs86_mister_video, so SHARED_RASTER, TEXT_MDA and RESET_PR5_STATUS stay at their defaults on both sides."
+    },
+    "consumer_top": {
+      "tool": "scratch harness, not committed (it needs the consumer top, which is not part of this component)",
+      "parameters": "SHARED_RASTER=1, PR1_ADDRESSING_ONLY=1, PR0_SEVEN_BIT_OFFSET=1, LOCKED_PR_READABLE=1, RESET_PR5_STATUS=4, TEXT_MDA=1, REGISTERED_POSITION=1, PRIME_BOTH_ROW_BANKS=1, SPLIT_ROW_CACHE=1, ROW_CACHE_RAM_STYLE=\"M9K, no_rw_check\", WINDOW_RAM_DELAY=1, WINDOW_RAM_STYLE=\"M9K\"",
+      "full_height": {
+        "compared_clock_cycles": 20234831,
+        "compared_output_bits": 133,
+        "visible_pixels": 12391867,
+        "mismatches": 0,
+        "note": "Complete regression stimulus; the fixture expectations are stimulus only because that top has its own monitor-sense threshold."
+      },
+      "half_height_text": {
+        "compared_clock_cycles": 8437395,
+        "visible_pixels": 2664342,
+        "lit_pixels": 64,
+        "mismatches": 0,
+        "note": "Bounded 300 ms run with half_glyph_scan active; the fixture has no half-height content, so data coverage of this mode is weak."
+      }
+    },
+    "residual_textual_differences": [
+      "With SHARED_RASTER=1 the engines still instantiate their own timing, blanking, scaler-window and skew generators, unloaded; the private copy elaborates none. Their removal by synthesis is expected and not verified here.",
+      "Parameters replace constants: memory size of the address tables, ramstyle strings, pixel-enable ratio, option tests in conditions.",
+      "The multstyle attribute is behind the macro PVGA1A_DSP_MULTIPLIERS; row-cache addresses are written inline; the shared raster module is named pcs86_mister_raster_vce.",
+      "Comments, and LF line endings where the private copy had CRLF."
+    ],
+    "reference_sha256": {
+      "pcs86_bios_cpu_decode.v": "3b610c472b59ca83493ff10d3e550fdad4c5b479a2ca4c7b79f8288ae9aef4dc",
+      "pcs86_bios_cpu_memory.v": "f2a242f93eb2aff7dd6b6a6d8f53cc15f816a2d6a1646ae9c580dcf10d0bc4c5",
+      "pcs86_ce_delay_bram.sv": "33050f60f90857d29edacf9952312f79a7ad193993a1013544d2383d0f050947",
+      "pcs86_fifo_head_bram.sv": "6e0fbb276f907fb640c6457b815129a2e8e205806a636729990575258fe66c4a",
+      "pcs86_mister_attribute_regs.v": "542d853d698d38db1fe7fd685063cb14a472260727b6a922f59b15d9f4face67",
+      "pcs86_mister_blanking_vce.v": "61818a00e242795e2d9d986f67edaf177342c984b9e5c3054be7536190fafcf3",
+      "pcs86_mister_color_host.v": "0a21a3e03383314d93b669bf7d63a77cd5ace5d8bbe9a59bcfdcb80f8cae602f",
+      "pcs86_mister_counter_vce.v": "e0834bdf8621385401c6b672124914bb436e73cd62392f5d828255c3711e4e61",
+      "pcs86_mister_display_address_vce.v": "33ca973c28561cb67ae4a0104528e6f8ac1b50742ed69cc18f244addd213877a",
+      "pcs86_mister_display_skew_vce.v": "7af1b3ab19198e8141851b54943eef19fd324244768cd1434032b4dbf3b467a6",
+      "pcs86_mister_ext_host.v": "582f6376d5847bfd7bdb2a1df00ee258127adc781fef53ca9494c5dff4609585",
+      "pcs86_mister_graphics_engine_vce.v": "ece405f66269e7a18faa832e23334f87b44ec1aa474308e200e378bd15ba0ab4",
+      "pcs86_mister_graphics_scanout_vce.v": "0f6c0ecdef21dec1f1329df7d664d7cd8ed4d179921e3f167f9c76450996af4a",
+      "pcs86_mister_retrace_delay_vce.v": "da497efb2bd9df786a873b44fa2a00fa61971818ee61bceb8eb3842eacf80a1d",
+      "pcs86_mister_scaler_window_vce.v": "b7565023797da913b475c4b8ac65758d08d3ac7b93c59c630f5a608fa553fe43",
+      "pcs86_mister_text_engine_vce.v": "902d68d24467583283dca472753fc0c0f977c5a05d28a9a77383eaf77a5cf43f",
+      "pcs86_mister_text_plan_vce.v": "c2348088388ed3876173b7300b171679635fd9e4d8786e22d3790458fb8df57c",
+      "pcs86_mister_text_rows_vce.v": "325a9ed8c2bd126eb28973c2ae30e2092e8a234083763d2faf8b3c30043116ed",
+      "pcs86_mister_timing_vce.v": "639eedc3cd55e30a09bc9b074853683d5c53d4cae93a39d2655b3f706f9518fc",
+      "pcs86_mister_video.v": "be3b79a840bd2f23dcdedbb6b19d8b21c5b881624273c3a6a7bee0c028324c5f",
+      "pcs86_mister_vram_bram.v": "e88cd1c6707481e9f2d82ae9e3f83d93d125cb3fd4bd1e959b7eb307a8578335",
+      "pcs86_video_gather.sv": "3e1be57b652a7fb6fed1e7906a38df592d736a7eb39f5d7c03bdfd75f32e2525",
+      "pcs86_video_port.sv": "574876dd0243084a19dd2c94d69c446f4ae14e1c6950600e71f01e9cfd650275",
+      "pcs86_video_tick.sv": "37142ff9de74599803b57db3b20f2dd5b3cdb42bbe57f03977d62ddba6707682",
+      "pvga1a_256_pan_load_serializer_vce.v": "05ae1a5ae805c7f6f7eecc30568791751d980c2ef443128a3eef71e9343b8c64",
+      "pvga1a_256_streams_vce.v": "ebe53aaf683001020d2c08d1ff503a1d566cc10ba6dec2a1fd5b8d9ea2b31f70",
+      "pvga1a_decoded_cpu_memory.v": "40059f644aebb4bb370c6d8d34aa44cbda8f229bcd97d39ad32fb3fd181ea010",
+      "pvga1a_display_skew_vce.v": "b6a4b0c7f63808daf3619ec851c79502b587e3d74713338830a120f804a3e46f",
+      "pvga1a_ext_256_pixels_vce.v": "17739177d70354d67d716b12bd95f4cc76a3c7d268e0585068d00501446fc45f",
+      "pvga1a_ext_text_controls_vce.v": "f18b65c04af9df0e72f178b787268fff833f193f6204bf23bc3666914141248a",
+      "pvga1a_ext_text_pixel_vce.v": "1da1436d158882cc0c47cb3adcbe094e8eee4def937efade1150775285ad379b",
+      "pvga1a_gc_interleave_streams_vce.v": "2724d8cd570085483fbc2a2baf0132ea56af51b5cb68ddc563ac41761ea26699",
+      "pvga1a_graphics_regs.v": "c8047a46c9534dd1e33495255b799e61cb1177ee0c5da44676d5a8b4c39d1f0f",
+      "pvga1a_paradise_address.v": "be5a3d2cb2fad14c16b7fada9ac465a5107697be19943a0c4b9e6e96a8ee3904",
+      "pvga1a_paradise_cpu_decode.v": "aa2fe8ca7284404d16127519024f181dcda39e6005ecff659075ebbe0b9cd77d",
+      "pvga1a_paradise_crtc_regs.v": "078a0840fa349a84ce175540d24dba22bef3cef0eaba6a105b66cd9fd74aad25",
+      "pvga1a_paradise_graphics_regs.v": "923eab0bb99507c619429177208ce0040282a8602411e96e2a22006665cccfe0",
+      "pvga1a_paradise_ma.v": "8c7ca0f85b30f04c05ca81aaf73437319bd0f28e8c52bd3bcdac5fc9f65886ae",
+      "pvga1a_paradise_ma_vce.v": "668c2ac8173b7c981e32a0896932e6730f62d3ed662e3cb5e2f225c2157500dc",
+      "pvga1a_paradise_misc_output.v": "d50c01036176884a16b96d7d58deee8a168ea24a53c9ffeaca06ca3778edc2f4",
+      "pvga1a_paradise_scan_values_vce.v": "dc5b49b3af4e9f70c538b21bb464d6f9351cc1a8f1603d2c3edb09fbb809113b",
+      "pvga1a_planar_datapath.v": "f07abf015f47a3c2b31fc807e8f9af43580ba3e0a478666113f28feb70369fe3",
+      "pvga1a_retrace_delay_vce.v": "179ebaf408b1635c4f018d8edb68efc49276902e28e76d2f4ed39fd806ddc921",
+      "pvga1a_sequencer_regs.v": "53834bda6e9137a31eb7b7fdc3dc2b465a637f9fe86d1a051938b9e17251c37e",
+      "pvga1a_text_panning_vce.v": "6a1c06b6de06fe210369ae0d2da5b2d8db6616ca1d9cf841d52b0e22d63fd1fe",
+      "pvga1a_text_phase_vce.v": "f3cf7e9196ca3b815c36c9ee380759cebd6eadba456c2b6b62624d1e2df27141",
+      "vga_palette_ram.v": "d3d541ee09aa7158c74c61cf2e3d5c96566cf9f11224af218ddf99069ed38df8",
+      "vga_ramdac.v": "6b640afa8e06cee951c019eb47ad4585afa011fbf31ca39f9079839202273df1"
+    }
+  },
+  "unverified": [
+    "Resource use and timing of any option on any device; no synthesis was run.",
+    "That synthesis removes the unloaded engine generators with SHARED_RASTER=1.",
+    "Quartus acceptance of the ramstyle parameters and of the macro form of multstyle (the ramstyle-by-parameter form already exists in pcs86_ce_delay_bram.sv).",
+    "Half-height text beyond the short lockstep run.",
+    "PR0_SEVEN_BIT_OFFSET, LOCKED_PR_READABLE and TEXT_MDA in the 512 KiB and 1 MiB profiles beyond the video regression run with options."
+  ],
+  "unchanged_extracted_sources": 24,
+  "files": [
+    {
+      "path": "rtl/monitor/pcs86_mister_video.v",
+      "previous_sha256": "02f4380feb6a1b3f80bfabac3d26aa4b2eeb6938c26af66b3567d8676c3422c1",
+      "sha256": "881633a50560dcd4428c4384005999aa9481b94102751afe4363fd7033913b15",
+      "class": "propagated",
+      "change": "same option parameters as the 256 KiB top"
+    },
+    {
+      "path": "rtl/monitor/pcs86_mister_video_scalable.v",
+      "previous_sha256": "f12b432a597b0f386991d982ac5a926bc21b4d77f9563a69d97abbd90ef84d48",
+      "sha256": "f5b1feb39c3e56413baea8515b90af0032f8325848cc7ca73131b72dd49b793b",
+      "class": "propagated",
+      "change": "same option parameters as the capacity top; refuses PR1_ADDRESSING_ONLY"
+    },
+    {
+      "path": "rtl/profile256/pcs86_bios_cpu_decode.v",
+      "previous_sha256": "3bbcb07b6186bd3e48cdfa4dec811cefc3bf06d7712dc29eee4f64bd8ee46c1b",
+      "sha256": "407c0777a09bca957fbb9232f2a5ae59f176dd8ec4b054cf2464fb7f70382c05",
+      "class": "selectable",
+      "change": "PR1_ADDRESSING_ONLY for the B aperture; passes PR0_SEVEN_BIT_OFFSET"
+    },
+    {
+      "path": "rtl/profile256/pcs86_bios_cpu_memory.v",
+      "previous_sha256": "f2a242f93eb2aff7dd6b6a6d8f53cc15f816a2d6a1646ae9c580dcf10d0bc4c5",
+      "sha256": "c79b3696eee73c999ef4615c4bcf139a9d28823fd2841b4d36db27e5c68949f1",
+      "class": "selectable",
+      "change": "passes PR1_ADDRESSING_ONLY and PR0_SEVEN_BIT_OFFSET"
+    },
+    {
+      "path": "rtl/profile256/pcs86_ce_delay_bram.sv",
+      "previous_sha256": "67bb0e5180411f2b0209a5909f6bb4328f65fe1efec7548e4f3968c8f05e13e7",
+      "sha256": "a52140aa881ea040133fb2b47336c1c7e434b533d87758f17fdcafa55e268f6f",
+      "class": "universal",
+      "change": "warm-up ends at the first wrap of the write position"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_attribute_regs.v",
+      "previous_sha256": "ff725f9fdbff927df231dea2e3bf064c3c6b1fda6855fff93e219bed02302823",
+      "sha256": "55b033e415fbaf4250a6c213f7d59a7557cf21811e30e0261c777266751003c2",
+      "class": "selectable",
+      "change": "TEXT_MDA"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_blanking_vce.v",
+      "previous_sha256": "17a914bd9bae255af37697d16779e331b433fb77ace393395fa6dc8a36aed9a2",
+      "sha256": "2c488c2f67ebfc7f307c7ce10db734300f13b81c7c880fe681f17b73e707080b",
+      "class": "universal + selectable",
+      "change": "normalized wrapped interval for everyone; RUNTIME_SHIFT with the multiple_shift input; macro PVGA1A_DSP_MULTIPLIERS"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_color_host.v",
+      "previous_sha256": "0808a8b89d94c5ff5774a56f1dd2dfd08b3340e264d11887badd65a1c39f0c90",
+      "sha256": "675e1c46a451c08128a0059ef28a42b073629bca965b03f83d11f346ca839b05",
+      "class": "selectable",
+      "change": "TEXT_MDA, RESET_PR5_STATUS, PR1_ADDRESSING_ONLY, PR0_SEVEN_BIT_OFFSET, LOCKED_PR_READABLE passed down"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_display_address_vce.v",
+      "previous_sha256": "6efb4fcbf07773a2712947c14413d00482af542347f772381eb9871228e116b6",
+      "sha256": "0351a650b1a9ca4a79569fa356b5996916fae73ea52276661c0b8b8ff6ecac62",
+      "class": "selectable",
+      "change": "PR1_ADDRESSING_ONLY"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_display_skew_vce.v",
+      "previous_sha256": "44db4fc9753b058bdd31ed3df1e5708f37423f94eae63cb20f6a8353a64ac451",
+      "sha256": "386aa549eb02746f4300cfc7626d7be6f921057028e789f8bddf33f07ceb4564",
+      "class": "universal",
+      "change": "one delay snapshot and four validity bits replace four per-width consumers"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_ext_host.v",
+      "previous_sha256": "a1d449b816f72902b2a85db0fdd5f1be3edc683b66b66e9c37cd0766ddef08a9",
+      "sha256": "114ebfabc09196ec263f6063910ee949819ad8a3a9de3eace5af10391cac0418",
+      "class": "selectable",
+      "change": "RESET_PR5_STATUS, LOCKED_PR_READABLE, PR1_ADDRESSING_ONLY, PR0_SEVEN_BIT_OFFSET"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_graphics_engine_vce.v",
+      "previous_sha256": "a852a4f93e0c2e8788d91a1136a8d24a9b09f097d29460dd72fa9b7cb1c7bc8d",
+      "sha256": "1a253847c1129701b5547dd5227555ce5233f9a57fd97903942e3b8b9fc220a4",
+      "class": "universal + selectable",
+      "change": "paired window/border as one-enable delays for everyone; SHARED_RASTER, WINDOW_RAM_DELAY, WINDOW_RAM_STYLE, PR1_ADDRESSING_ONLY"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_graphics_scanout_vce.v",
+      "previous_sha256": "7fa35d9494c5e0b469ac13deca495407747627eb9c76760314c40240936ecaa0",
+      "sha256": "6dfe46ed58266210027c715500f94f175e3827b98a1854c5f44dc44d11649ec9",
+      "class": "universal",
+      "change": "passes the unshifted quad and load_offset to the serializer"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_raster_vce.v",
+      "previous_sha256": null,
+      "sha256": "c482bfb480620bdf5e37ca90e1ea82711f7898e9637f2650110ea01c93d6807d",
+      "class": "new",
+      "change": "shared raster for SHARED_RASTER; not instantiated by default"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_retrace_delay_vce.v",
+      "previous_sha256": "8c7680593c441405938ba7e8b663eb03075855c025b90116c62929c6e8538c66",
+      "sha256": "328072ab8d92b70c82dc58be6bc02ae0c081a60bc175be8749cff76f7c3949c1",
+      "class": "universal",
+      "change": "one delay snapshot and four validity bits replace four per-width consumers"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_text_engine_vce.v",
+      "previous_sha256": "caa24d78ff6ec5d8fd6af6e9e3c1659e17e1de4ce4b77843563f0ce570a6eb7d",
+      "sha256": "85dbe7b5aa28821b483f53e85c210403776bb6006057422ed390d29b8c3ae3f3",
+      "class": "universal + selectable",
+      "change": "glyph pair select for everyone; SHARED_RASTER with half_glyph_scan, REGISTERED_POSITION, PRIME_BOTH_ROW_BANKS, SPLIT_ROW_CACHE, ROW_CACHE_RAM_STYLE, PR1_ADDRESSING_ONLY; macro PVGA1A_DSP_MULTIPLIERS"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_text_plan_vce.v",
+      "previous_sha256": "c2348088388ed3876173b7300b171679635fd9e4d8786e22d3790458fb8df57c",
+      "sha256": "ee39d7fa76eb330248fc6b8c29b4d255e8acdc929267693c3b4a5eb6f7d2f25f",
+      "class": "selectable",
+      "change": "passes PR1_ADDRESSING_ONLY"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_text_rows_vce.v",
+      "previous_sha256": "51902d9bd67a8c1c51d71354874e249f92830422b1cc47672cae4b20f8aaf38d",
+      "sha256": "cc816313ace452dccc050f0d7157c65d1d44e7aebf45b78b51dbafe3862dfd4a",
+      "class": "selectable",
+      "change": "PR1_ADDRESSING_ONLY, SPLIT_ROW_CACHE, ROW_CACHE_RAM_STYLE"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_timing_vce.v",
+      "previous_sha256": "edcc5b9f3daa1989209af143b323a887685e50d48618346e3c5fd8eb384377ce",
+      "sha256": "018149444c3356cb505cec4af684fccd0362d9a9149d3cac97584675a0b132bd",
+      "class": "selectable",
+      "change": "macro PVGA1A_DSP_MULTIPLIERS"
+    },
+    {
+      "path": "rtl/profile256/pcs86_mister_video.v",
+      "previous_sha256": "be3b79a840bd2f23dcdedbb6b19d8b21c5b881624273c3a6a7bee0c028324c5f",
+      "sha256": "8aee5e5554624d15ef7b02d3db61082a0b6465df2390ed95ea180a9855639ec5",
+      "class": "selectable",
+      "change": "top-level option parameters; ties the new engine ports; optional pcs86_mister_raster_vce"
+    },
+    {
+      "path": "rtl/profile256/pcs86_video_tick.sv",
+      "previous_sha256": "61543f72d06b9863f0134ccbdfbb1aa994da32ac9baec2d4300b9df6c4375ac4",
+      "sha256": "149483a286331904670177e71348cb9d3fba3f2fae9227ade8b5f2f670212fec",
+      "class": "selectable",
+      "change": "NUMERATOR, DENOMINATOR (top: DOT_CLOCK_NUMERATOR, DOT_CLOCK_DENOMINATOR)"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_256_pan_load_serializer_vce.v",
+      "previous_sha256": "92fe2f250d8291de9e821c2f7443420eb532b7a73ce192e41f49d8e1e0f5fbae",
+      "sha256": "49f78d478173ecb7a48498eb484d6ef59ae0900338d0261f679a9fe15d01821e",
+      "class": "universal",
+      "change": "indexed unshifted planes replace the load shifters; new load_offset input"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_ext_text_pixel_vce.v",
+      "previous_sha256": "d7117026444da6b65ec11f18f0d47c37f65d16214582e8c066995239cac4d13a",
+      "sha256": "60a72b9a6fc7159b5a5f9a3d2f870150d463bc6c9c427ab27242d84a08e28418",
+      "class": "universal",
+      "change": "combine_rows input; zero gives the previous comparisons"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_paradise_address.v",
+      "previous_sha256": "45187755ece6eddce1820f4d48b77aec9d236239d5b92cc1a0be871770e3b3b5",
+      "sha256": "5f3233933662159a5fa4b15947b9fc2a6fb77593345fac57f48e8cedbb224058",
+      "class": "selectable",
+      "change": "SEVEN_BIT_OFFSET (top: PR0_SEVEN_BIT_OFFSET)"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_paradise_cpu_decode.v",
+      "previous_sha256": "2162d3c10bbfbdaebd76145b40923f7ed23bc53db714d9babcd0323339b39250",
+      "sha256": "7e6ba1449b5285203358f998e401a377f094ef8c7869ab20ea19d359c26d6d98",
+      "class": "selectable",
+      "change": "PR1_ADDRESSING_ONLY; passes PR0_SEVEN_BIT_OFFSET"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_paradise_graphics_regs.v",
+      "previous_sha256": "c4ee9decce478f625689d032589184dfadc2b59cac7e4e74614e61af56c91828",
+      "sha256": "ee6b37f8b1c5d7d70413a3241bbf6daa250ce1559753f2232fbb85378a6f9bae",
+      "class": "selectable",
+      "change": "POWER_ON_PR5_STATUS (top: RESET_PR5_STATUS), LOCKED_PR_READABLE"
+    },
+    {
+      "path": "rtl/profile256/pvga1a_text_panning_vce.v",
+      "previous_sha256": "42d67222310c52e4fc2e870a0fa8c9e9331793e30345bba49771a363b3fb84d6",
+      "sha256": "0e7368f499d71b22aadb9591106009a623fcc57239470ad29b7a2e2dadd32600",
+      "class": "selectable",
+      "change": "pvga1a_video_window_vce: RAM_DELAY, RAM_STYLE (top: WINDOW_RAM_DELAY, WINDOW_RAM_STYLE)"
+    },
+    {
+      "path": "rtl/scalable/pcs86_bios_cpu_decode.v",
+      "previous_sha256": "9dd7a26185c06070de7af695c1483e1ae62bb772af0d0a28ca53ccd716361981",
+      "sha256": "01b40a2ea8b39b7b0ead11b1562cd77377394f4a0ba65a4505d34adcfa6a2609",
+      "class": "propagated",
+      "change": "same change as the rtl/profile256 file of the same name, without PR1_ADDRESSING_ONLY"
+    },
+    {
+      "path": "rtl/scalable/pcs86_bios_cpu_memory.v",
+      "previous_sha256": "93bc6d21f3b8705602106861bdfca52ee73809b0c52e6339293ec6fea4cd23d4",
+      "sha256": "3af9bab755552bfa129851a0d44fdff1ddd7c48fecb94bc9d1f7da8d5673e5f9",
+      "class": "propagated",
+      "change": "same change as the rtl/profile256 file of the same name, without PR1_ADDRESSING_ONLY"
+    },
+    {
+      "path": "rtl/scalable/pcs86_mister_color_host.v",
+      "previous_sha256": "1f702c0b1207b3a7f5196c0f616ffceae24f5dc6794be3d05362d39bcfd1f2b5",
+      "sha256": "81bbc539c2380ed8ad2205fb16bfed217bf61eb69323b2a49dd086f248e9b0ec",
+      "class": "propagated",
+      "change": "same change as the rtl/profile256 file of the same name, without PR1_ADDRESSING_ONLY"
+    },
+    {
+      "path": "rtl/scalable/pcs86_mister_ext_host.v",
+      "previous_sha256": "876d92c087c32731d8585d70d015e0d877e406427e98bf9d7e3c68a1b091cc5f",
+      "sha256": "5bf6442bd9fc424573603393f962dbcf97e8410c9da9132caee86aa708d1ea94",
+      "class": "propagated",
+      "change": "same change as the rtl/profile256 file of the same name, without PR1_ADDRESSING_ONLY"
+    },
+    {
+      "path": "rtl/scalable/pcs86_mister_graphics_engine_vce.v",
+      "previous_sha256": "d657a37a1e9967254953a11893bbbef31225fd0bf03b0d49360a80dbb22c8214",
+      "sha256": "aa9ac50fe9d8f6d80b76dfe6671b85bdf64aa0c1c68427ae8be602fef4e26d7c",
+      "class": "propagated",
+      "change": "same change as the rtl/profile256 file of the same name, without PR1_ADDRESSING_ONLY"
+    },
+    {
+      "path": "rtl/scalable/pcs86_mister_graphics_scanout_vce.v",
+      "previous_sha256": "337f04bb7e8df9b419d439963735647a952967e5d305963c526bb177623134ff",
+      "sha256": "3030cd52ca943f3839a6a33c1201c78281e31f322da1b1d34d89cb0cd70e5482",
+      "class": "propagated",
+      "change": "same change as the rtl/profile256 file of the same name, without PR1_ADDRESSING_ONLY"
+    },
+    {
+      "path": "rtl/scalable/pcs86_mister_text_engine_vce.v",
+      "previous_sha256": "151dfdf5220e68474522a24fa5f6bf1a1356647d5ca4dfb260977f59c9ab3e58",
+      "sha256": "f822cf7dddb90a62e66601f0983a68def14315fbf39cc6ace8098a3e97f1a73e",
+      "class": "propagated",
+      "change": "same change as the rtl/profile256 file of the same name, without PR1_ADDRESSING_ONLY"
+    },
+    {
+      "path": "rtl/scalable/pcs86_mister_text_rows_vce.v",
+      "previous_sha256": "e9cb3a45d13c35fc5febc41eb9cb521225180257892e30fd3c123319720d4a63",
+      "sha256": "12b1b219a897c9d9c88bdcc30e30adaf3f8b0ea6c3ede654f7458883efcc41f3",
+      "class": "propagated",
+      "change": "same change as the rtl/profile256 file of the same name, without PR1_ADDRESSING_ONLY"
+    },
+    {
+      "path": "rtl/scalable/pcs86_mister_video.v",
+      "previous_sha256": "f8818070f385586c8f5a291d3ea13b242c95c1e7f0e902e4ffb150945e08f3e0",
+      "sha256": "bb75c7df3eff1775081af2d85483231f8fc51f41ff6eef11afe0a7db05afdd7d",
+      "class": "propagated",
+      "change": "same option parameters as the 256 KiB top; refuses PR1_ADDRESSING_ONLY at elaboration"
+    },
+    {
+      "path": "rtl/scalable/pvga1a_paradise_cpu_decode.v",
+      "previous_sha256": "46f83dc232a2cb1cf8a641b73ad026afaf3d5da00d252e0d6d0ea6e21b5f4f01",
+      "sha256": "5abee7b1f5f7cb55fb677ef594c6125e039c585d67dcf90bba65f5863fea0643",
+      "class": "propagated",
+      "change": "same change as the rtl/profile256 file of the same name, without PR1_ADDRESSING_ONLY"
+    },
+    {
+      "path": "tests/option_registers_tb.sv",
+      "previous_sha256": null,
+      "sha256": "c4470338dbc872725617ba368084861780f93deda3209b53f3dbcc3e5b19eeef",
+      "class": "new",
+      "change": "host-register check of PR1_ADDRESSING_ONLY, PR0_SEVEN_BIT_OFFSET, LOCKED_PR_READABLE, RESET_PR5_STATUS"
+    },
+    {
+      "path": "tools/check_capacity_elaboration.py",
+      "previous_sha256": "48c5a2585e95e6978e0d2775203eda4c5ff7f0fe2421bd6ed2e0d4aa7f8a41f5",
+      "sha256": "0c8cc49508b3b367b18c947c5b91954c6881453ef5d1726eccf2572bb67c820a",
+      "class": "tool",
+      "change": "accepts a build directory that is a junction; cases unchanged"
+    },
+    {
+      "path": "tools/check_profile.py",
+      "previous_sha256": "de22e480955a63fceab3b5e0f6facfa0518034b982776a2ed469e9afa8977759",
+      "sha256": "359e853ddfabbc00a5a4586dfe81e3ba459a6c0c043244653b1534a05d2749ef",
+      "class": "tool",
+      "change": "verifies current hashes, 49 sources, and that every change since extraction is in this record"
+    },
+    {
+      "path": "tools/test_memory_profiles.py",
+      "previous_sha256": "f5f90b278572a98ca2899444ee14e4701f007b1a365d01456748d8e9cf363fed",
+      "sha256": "fd54c76f461e0c9c5fa85ee63eb99db19bde279d9ed99b69f12a42de4e0f6b55",
+      "class": "tool",
+      "change": "49 sources; derivative check uses base_sha256 and sha256; --param; accepts a junction; pass conditions unchanged"
+    },
+    {
+      "path": "tools/test_options.py",
+      "previous_sha256": null,
+      "sha256": "1e3a6cd28bce8668250c196ce2c73d32acb1b71090ccb0167e160f43fa232b45",
+      "class": "new",
+      "change": "option qualification and lockstep comparison"
+    },
+    {
+      "path": "tools/test_profile.py",
+      "previous_sha256": "97c40d6bf6a965b8271c2acba38991f3facc7e815f58365284f3628532f2317a",
+      "sha256": "72a450807af0607d9d2a23bf41506e072c7859f32f08cb93d2e8f975d333af62",
+      "class": "tool",
+      "change": "accepts a build directory that is a junction; pass conditions unchanged"
+    }
+  ]
+}

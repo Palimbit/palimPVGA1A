@@ -1,0 +1,41 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-12-25",
+  "previous_commit": "fd6cd4f3cfc494ae2278b80320294179f8c7ecae",
+  "files": [
+    {
+      "path": "README.md",
+      "before_sha256": "2152df5df700fe322913a74238a37a2a5eb14bb9104d9bdb0bbb777776314184",
+      "after_sha256": "45f776a4c226eae5947bd694e7f4c7d20749335ef765fe9734f61c60c7704548"
+    },
+    {
+      "path": "docs/options.md",
+      "before_sha256": "5124a276a988e1652d848a1c17dcfa9ae3f7abdb9ca89fd3053a971ccf706fe7",
+      "after_sha256": "adaafd9c36705bed9d10cb772634d030069100a571e828bfe274a7480a2082c1"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_graphics_engine.v",
+      "before_sha256": "33dc97dc5bd6cf20969b1bbc8478b68c15d2831e266eac3c75225fb91ef268a4",
+      "after_sha256": "e0a26c81a863b3cd5544dfc7d770081e47be1424dbfc2feb3c1a9b8f847717cf"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_graphics_engine.v",
+      "before_sha256": "e50f454d9892c5a1fc539cf2b4232f6ab8dc90bee1425b82fb9c908c24831779",
+      "after_sha256": "8bf15741126379a7e5c709655fbbe0989e86e27ad369961008041f5673bdc8d2"
+    }
+  ],
+  "added_files": [
+    {
+      "path": "docs/panning-inside-line-20261225.md",
+      "sha256": "87f69334fc8326c45f62a385292187356fdb287b59141344d3a4afbd0022251b"
+    },
+    {
+      "path": "tests/panning_inside_line_tb.sv",
+      "sha256": "886e10c0d714db6327fe9e59e8cf9be9289c8632cfab9681e1f87a20f6c96426"
+    },
+    {
+      "path": "tools/test_panning_inside_line.py",
+      "sha256": "c8dd8570c2b82b218913c28fd0f24707e198772e21f9c17adc659a84400e69c9"
+    }
+  ]
+}

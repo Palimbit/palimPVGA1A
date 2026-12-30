@@ -1,0 +1,136 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-12-24",
+  "previous_commit": "03048a1edba1c4dfcea9f27de184f3193c3cf56f",
+  "files": [
+    {
+      "path": "README.md",
+      "before_sha256": "992edb7eeb3748df258814782c9d595d618e185cf2816681d3d810a4e8988ceb",
+      "after_sha256": "78804f2e32268e058d79f1f2416dbdca34aeb146dc6e105eb737402189d1527e"
+    },
+    {
+      "path": "docs/options.md",
+      "before_sha256": "d53cd7e42a55ebf8988bab34ec6e9e42fc4815e0ec2e8c0b08cb85c4356c296d",
+      "after_sha256": "93fb11fb8b381a98f2a9eca3a7b3c633f5832863480819fc75d43ae362499c85"
+    },
+    {
+      "path": "rtl/monitor/palim_pvga1a_video.v",
+      "before_sha256": "d9d6c57af83febf2d48f2901229342406cefa4a70d688a59024fc4faf5ecb634",
+      "after_sha256": "a527c3c866897f753d3a6b803ac48518fb503a609fbe01e72d264b6cb2a23c06"
+    },
+    {
+      "path": "rtl/monitor/palim_pvga1a_video_scalable.v",
+      "before_sha256": "a41e1eac212398b62dd6b334c8b94b35e088659731d6b91b582b513b12c60768",
+      "after_sha256": "8311794d7c529c42b71c626d88380ba4170c87062ad80a38e0c0b768a988533d"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_cpu_decode.v",
+      "before_sha256": "f0ec5eb24a6587fe9717c13f2024c91c6b774483dd1975538cfa9f6cf924a302",
+      "after_sha256": "3e210a25fae553ecc84753b478de7a25e1455b896476d052ea8353fb1a09f15c"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_pr0_address.v",
+      "before_sha256": "f9d591e722c94940d331aaa76d18b19223809fdd402ab6bf781b1e11ff9e702d",
+      "after_sha256": "d8060cad116231b7fe279c1b273dce9a87a57b037752a3b1ba36a668d7e79f82"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_raster.v",
+      "before_sha256": "80c166eefcc6e9a357ee8e60acb51e886944041dbada824d3b9b6a281b88665d",
+      "after_sha256": "8040f9227e3a85e3ce12fea93f1a899f04ba3d23b9ffacd8b65ec32a69c69117"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_video.v",
+      "before_sha256": "293756cf96efcd3679f74cf7a0c22ed622dc52d0a229f6c006f8e9118e8529ab",
+      "after_sha256": "59feea2de8505f379ce3c7c0c07c2c229f23a3a34e1c8b3653abaed271aa9448"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_cpu_decode.v",
+      "before_sha256": "22d92683994837ce0102bdeae3d585ee81c384b883e319947181ed154106fd80",
+      "after_sha256": "fee17ab5d2b3664ef773ee167c954c87017d1555ca91ce3a51cded9342e816d8"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_video.v",
+      "before_sha256": "5f6b786e6286d5d7bb124d3989b7e3a0483a516199339adcf135d331ee163244",
+      "after_sha256": "716d0641eb2ea21435a299ec6b965835d09f4a3cc0c69ec1e078fa33832201a0"
+    },
+    {
+      "path": "tests/addressing_only_capacity_tb.sv",
+      "before_sha256": "6442f8940adb83702e4c204b72e7e416fb5380280aa7cfbb1aa237427cd09313",
+      "after_sha256": "99a0d3f235285c17cf843d45162c050bafc7046bd26b3efe3bd8d889016051e5"
+    },
+    {
+      "path": "tests/compact_display_random_tb.sv",
+      "before_sha256": "d8445383a4bf1010b0a43b4d661790eacbbac14f78069cb1a2d3f2c8b2a3fcdb",
+      "after_sha256": "7e7bd67ee9e3ae45779d9d627adc13e768ecac24e5a3bc1980ba3b0be1bd4131"
+    },
+    {
+      "path": "tests/compact_host_tb.sv",
+      "before_sha256": "3da5b5447d49dbf55408f111a9d54b91e62c803ae2bc913b65534895aa588b4a",
+      "after_sha256": "dab1e4e46b9dabb15e90c220c4454c6b39791f4de185287d5a89c5d8ce9c7197"
+    },
+    {
+      "path": "tests/crt_interrupt_tb.sv",
+      "before_sha256": "faa6f5b0051ecdca99e3ef4a8a23555e5768c0ec4b2e62675d41c2ae2d3ab114",
+      "after_sha256": "72b90f73f08e83d88aaa3f72d4ad6e66ec55e7834dc99b19f89894f4630b70b4"
+    },
+    {
+      "path": "tests/datasheet_corrections_tb.sv",
+      "before_sha256": "255e33c9f555cefc28141ed84844091c67a08a12640402a37c9470a32f2055c1",
+      "after_sha256": "30ecdf5faf9a7ace9e88c2f3f32dbe384f959cbc12f5c58891a4e853ff776d58"
+    },
+    {
+      "path": "tests/mode7_mono_emulation_tb.sv",
+      "before_sha256": "398e5c53103b83586bfce67c5fd70f59e932d20ea3151b2b71f3a45fbfd94322",
+      "after_sha256": "6baab4aa55d6f5cb3d19de0ec6d707c80be936ecbea4c288981dc2b30aab0580"
+    },
+    {
+      "path": "tests/monitor_detect_tb.sv",
+      "before_sha256": "c8a758a9967f855d0067aa870dc1dd70c1c940e6ead50b23b8cd15e4b74ceed5",
+      "after_sha256": "255632e3f7c4d0d3550b43670584a7610233b0e604400b3e01cb367c200e0db1"
+    },
+    {
+      "path": "tests/option_registers_tb.sv",
+      "before_sha256": "b56a9c9d02cacb5ffe9e753222960cbdd1b14863ae041b61f279c479c88b49a9",
+      "after_sha256": "b1700415bf405a4822fd0ce6a7dc79d43a0846e0a5798313b6dd2a9695217895"
+    },
+    {
+      "path": "tests/palim_pvga1a_video_tb.sv",
+      "before_sha256": "47ccb33e2cd4e19c48035f98476ef793c17d5ab6725851a635db4451aa49e48d",
+      "after_sha256": "dbc276d5e5e66eed1c198f58f63768a6ff9d155bb812b2760fa893bab8a2b16b"
+    },
+    {
+      "path": "tests/status_registers_tb.sv",
+      "before_sha256": "804d572912b01419beaf2d91faa45bd9330f9e38478e04fb62f22e463b486dd4",
+      "after_sha256": "4998340ff52958004ac5738475582d62ca467fdaa56aa6f6cd79ad9001ccbeaf"
+    },
+    {
+      "path": "tools/test_crt_interrupt.py",
+      "before_sha256": "3f02ba715b6ee9b968ad3ba61005f5185a4700fa52e905b2dc14e54fd247595d",
+      "after_sha256": "368e654ccbdea79e4450a052d4a16475b057c8b41c88f94e2f65f901b1f4dc6b"
+    },
+    {
+      "path": "tools/test_external_dot.py",
+      "before_sha256": "448399f024466ae8618543de5c7317c9f59849da5ab59a5f69868ad87fd45ee2",
+      "after_sha256": "c3235f190f922cc581cabd4a605088596cd468035bee1b0aedec27fd0f7a5d52"
+    },
+    {
+      "path": "tools/test_options.py",
+      "before_sha256": "2e1e31acc8704ee23e676bae5010af110e5b86648beee8246ec3715701cf14ec",
+      "after_sha256": "af0ecb6da753083e98449ea2584b5765c238783a4a30aaedc0830cd3a85df171"
+    }
+  ],
+  "added_files": [
+    {
+      "path": "docs/pins-and-window-20261224.md",
+      "sha256": "c9892b64221daa8776660ff8bd69d5f7e84fd27a95e6b4e67d75a17a309f9104"
+    },
+    {
+      "path": "tests/pins_and_window_tb.sv",
+      "sha256": "89d3719f65d436066ef46a157285a7bdf554fbc0046b31c002ecfcd3a157fb05"
+    },
+    {
+      "path": "tools/test_pins_and_window.py",
+      "sha256": "01043cb56b00c7ba6309ec08fe79b766dbb6ade72ba442e732d538deb47545a5"
+    }
+  ]
+}

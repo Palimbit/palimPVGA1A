@@ -1,0 +1,88 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-11-21",
+  "previous_commit": "fc95b9b4ffda15c0e251b83330ba27667da44642",
+  "files": [
+    {
+      "path": "rtl/monitor/palim_pvga1a_video.v",
+      "before_sha256": "f4a031119dafe9127ed3f23d3b7a41a57b431c5da016fd2deb918730b083b70b",
+      "after_sha256": "4b779b06e6b48b78a1e43410c6ec3967e36998d3808fb72e9dbdd963c585bdb5"
+    },
+    {
+      "path": "rtl/monitor/palim_pvga1a_video_scalable.v",
+      "before_sha256": "b85c01f8e5613b2403a33bf2254f5783403b004452b1192b9b7a3ece763fa18c",
+      "after_sha256": "278649ad3814b35823663d08ad6e54b3ba07c935fad59941f720d1869d6d1bef"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_color_host.v",
+      "before_sha256": "a9c72850654a9c9271b515c13b6e6dca432a8560de40e0126d60a98e36b730ae",
+      "after_sha256": "556b346f71de02746bf7714e3c90963ac235751c09845c59b9e52efabe86e2df"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_extension_host.v",
+      "before_sha256": "ad7d9a513f16612082861910e0defbbb320ec62249c3baa0c2a38e1552cc8897",
+      "after_sha256": "e4b67840abd29ab7ee2b982538551880b9cebcd761a85908bb39fb16c78ebddf"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_text_controls.v",
+      "before_sha256": "74ebdd9aaf81482728dc5c3831e4b66d83d2d5ed6c40a886e86197df3af386c3",
+      "after_sha256": "0bcdff938fbb49cc392e682c0efef58bcbd083698eff623db6f48f9867a576d1"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_text_engine.v",
+      "before_sha256": "17947c8df54744566e0d76e345f6d8f5016975cc8273ade0500868b414d45410",
+      "after_sha256": "5adb46f75be313ef01e3c08c44056f54476c33775ac23d51c258691ba13397b9"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_video.v",
+      "before_sha256": "dc77648d41319a69d33e5c55c1c73c1d727902f5b6609395ead83dc75fab86db",
+      "after_sha256": "446ecaf1b8b965ee8d4f0a53ea450b12230e4bb7e61dfeee68cbf222bd435ee0"
+    },
+    {
+      "path": "rtl/profile256/palim_pvga1a_video_tick.sv",
+      "before_sha256": "9dd3eeda00aa82d9b08a6d4fbbf5259089ab555a84b569b5bdfd9321916f3df5",
+      "after_sha256": "377700974bdd38e6d092d58505569a17a92cdd43c1c46761a8ad9be022c94719"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_color_host.v",
+      "before_sha256": "7340ad2fa91bc7dfb666aeb0a44ac6475329d548ca8161b931fe332866525297",
+      "after_sha256": "206a17d6b7939d5dd8a2481a5b210249042ac83b35cb664cfcdda10501301df4"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_extension_host.v",
+      "before_sha256": "445cf9f05531b07e054ee1a4b14789698b93894f6bf991ec7241dca1eaab67ed",
+      "after_sha256": "0927cfe7817dbd2bab17cb99beb3b24be2f3e78ab67a64fdaa1eb2c414d9f0e7"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_text_engine.v",
+      "before_sha256": "40f6a8e4ef208358667865ea3e5d854fab7dee9d55fee7603c162e34fc237205",
+      "after_sha256": "809562aa8122104f00122743cb86d2f0c0b3e7392f370f46cd16d91d568dea91"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_video.v",
+      "before_sha256": "902622ce4b4bf37d8fb4e2051e17f5a5197fd3fa8efc3b7270c617a3c451aef4",
+      "after_sha256": "25f8a1ae27bdb435c5cba086b86488402ef6b56320cdf32b7105e5f36f8241ac"
+    },
+    {
+      "path": "tests/memory_capacity_tb.sv",
+      "before_sha256": "1e394341a061bda217aae6ef7223eb5e7a136cca35dc1363a10de027aa6bca6f",
+      "after_sha256": "5f8738c04c80b8879273960356c165108f92cd7165ed738b2f48f676c8d08bb0"
+    },
+    {
+      "path": "tests/option_registers_tb.sv",
+      "before_sha256": "4a50240df95a6c956562e5871a83907f32c60ca45993ed7319babe1f0bcd40c3",
+      "after_sha256": "8b5bff09b0180e686475363fdc6785dcf4893db34b5a52e3cd3705fd56dbe918"
+    },
+    {
+      "path": "tests/palim_pvga1a_video_tb.sv",
+      "before_sha256": "770ca561e4597457088e5fa16fcecaa57f709bcda5d612d6f8b45787f0ffc9c7",
+      "after_sha256": "24c753834ac7c786160eb60ed0299c1d7b26c07d020de5446d13693637cdca13"
+    }
+  ],
+  "added_files": [
+    {
+      "path": "tests/datasheet_corrections_tb.sv",
+      "sha256": "8339efa30c751c1e2028292e76604c1dbe808b6c1604a3aa4fbe09173247455a"
+    }
+  ]
+}

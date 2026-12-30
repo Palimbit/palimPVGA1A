@@ -1,0 +1,72 @@
+{
+  "schema": "palimbit-component-change-v1",
+  "date": "2026-11-28",
+  "previous_commit": "775ffd1a77e86a5b74fc04eed059877b62d5aa86",
+  "files": [
+    {
+      "path": "rtl/profile256/palim_pvga1a_video.v",
+      "before_sha256": "e67ee0554ca8feeda5e5d18ed2ca1def51af54858f02242348c9a5c8c510911a",
+      "after_sha256": "8e015c82b0eafe9fff60bf0eb13ac3ae916241916c4ef88efb591c16f8436995"
+    },
+    {
+      "path": "rtl/scalable/palim_pvga1a_video.v",
+      "before_sha256": "126509196b27b4500094860de0c5e85f8d60a8dada9588f2da76150f3a469656",
+      "after_sha256": "d7d7dff875d215d753a08a088bee74afa382367f7f623ac5c23379733c455648"
+    },
+    {
+      "path": "rtl/monitor/palim_pvga1a_video.v",
+      "before_sha256": "5419913dec83e499b278caa52f8a18443dbee670257c9b99a611f982119ce84b",
+      "after_sha256": "80f36aa64b499e81f755aae1cc7583f3b29328eec6e49a4e779bf983dc3a683b"
+    },
+    {
+      "path": "rtl/monitor/palim_pvga1a_video_scalable.v",
+      "before_sha256": "8dd2156d68515977a46e402a9edfdb0002066fd853b90b00d9bf34048e16383a",
+      "after_sha256": "fabcf08fb35dc25d6daf5513ffa4a55fee02c523429840439ee001447bde05bd"
+    },
+    {
+      "path": "tests/palim_pvga1a_video_tb.sv",
+      "before_sha256": "645a78e25f4fbb7b8049d0e8ee44896de0a5a05e61206a7051ac124cfe3b40e6",
+      "after_sha256": "d2c501540b82f9210ed6bd832f1b8523881eec9832d8e22dc6ecb8d7bb2367b0"
+    },
+    {
+      "path": "tests/datasheet_corrections_tb.sv",
+      "before_sha256": "0c89a39f9f86d32f0f05226246d013ea4a53f2003d6b7316f40b3c3b8f34be45",
+      "after_sha256": "5a5c9e959ee39be8f09b550ec858e20c9e197412696ffd26c3ed2adf2fac4043"
+    },
+    {
+      "path": "tests/status_registers_tb.sv",
+      "before_sha256": "b3a483ba6d46097d38544813ec7042a3676be43e9c8c91c26a6aaf785417a57f",
+      "after_sha256": "0aeba062b112a02bf5b1830ad5ea71160cf69609f16b015f5accd368fe47e93f"
+    },
+    {
+      "path": "tests/crt_interrupt_tb.sv",
+      "before_sha256": "913eadd7f035a9353e5f8061c360951b7bd833deb30a4d72d05dca0367c12518",
+      "after_sha256": "3d797a923f42af5a13a60fe2826039eb97de14659d72d815f05905bd6ee1f7cb"
+    },
+    {
+      "path": "tests/monitor_detect_tb.sv",
+      "before_sha256": "187cc41beb94487a3e0c76253ecb39bd958caec088efcaf2385477a62c748b37",
+      "after_sha256": "3dfe52a4ce1d2aebdc5385b3bb066c67bdd8843d50150ae45c400bc6c49b7e1f"
+    },
+    {
+      "path": "tools/test_options.py",
+      "before_sha256": "851875d4292f25cf496c013f41dd3eb9aa5ae88e2015ad942000a80f7878a134",
+      "after_sha256": "59ac4991ff2e145ef7774f0b6974175e3015116a76aad29b0575fb3b738bd433"
+    },
+    {
+      "path": "tools/test_external_dot.py",
+      "before_sha256": "68630e782500f945cf38714582797f0a24ad45afcb4110d39000d1906223c7f5",
+      "after_sha256": "916cb14e8a662d4b11e7f4bf26dfc081f78ade41e3de4208070c0f27efd439e1"
+    }
+  ],
+  "added_files": [
+    {
+      "path": "tests/scan_config_check.sv",
+      "sha256": "e25506b8b1fc9ae7ae26dec7cbd19379f6bc1b93763468261b5e8e028f78629f"
+    },
+    {
+      "path": "tools/test_scan_config.py",
+      "sha256": "5173b260dbd480a5ea8bdb1c253190ccd269c33533c7d27baf7fe45500b70a6a"
+    }
+  ]
+}

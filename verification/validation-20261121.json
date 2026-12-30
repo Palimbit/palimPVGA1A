@@ -1,0 +1,222 @@
+{
+  "schema": "palimbit-component-validation-v1",
+  "date": "2026-11-21",
+  "scope": "After the two datasheet corrections of 2026-11-21 (PR2 bit 0 is not a dot-clock divide; memory cycles the chip does not decode are reported with rsp_unclaimed). Simulation and elaboration only.",
+  "verilator_version": "Verilator 5.050 2026-07-01",
+  "previous_commit": "fc95b9b4ffda15c0e251b83330ba27667da44642",
+  "change_record": "verification/datasheet-corrections-20261121.json",
+  "provenance_sha256": "61779cc67d1bdabf950471251c167bc7b3f0454d3077fd8e6bfe09a2ff9c2db4",
+  "passed": true,
+  "results": {
+    "tools/check_profile.py": "pass: 49 RTL and 2 test files match the recorded baseline; 24 of 48 extracted sources unchanged from extraction until the rename of 2026-11-20; 7 files changed by later dated records. Run before the suite and again after it.",
+    "tools/test_datasheet_corrections.py": {
+      "result": "pass",
+      "bench_sha256": "8339efa30c751c1e2028292e76604c1dbe808b6c1604a3aa4fbe09173247455a",
+      "corrected_checks": 11,
+      "control_checks": 12,
+      "runs": {
+        "after": {
+          "passed": 23,
+          "failed": 0
+        },
+        "before": {
+          "reference_commit": "fc95b9b4ffda15c0e251b83330ba27667da44642",
+          "corrected_checks_failing": 11,
+          "control_checks_passing": 12
+        },
+        "after-capacity-sources": {
+          "passed": 23,
+          "failed": 0,
+          "note": "capacity sources at their default of 256 KiB; the bench has 16-bit memory addresses"
+        }
+      }
+    },
+    "tools/test_profile.py": {
+      "result": "pass",
+      "text_profiles": 13,
+      "graphics_frames": 12,
+      "graphics_pixels": 2384000
+    },
+    "tools/check_capacity_elaboration.py": "pass: six valid elaborations, six invalid capacity/width combinations rejected",
+    "tools/test_memory_profiles.py": {
+      "result": "pass",
+      "suites": [
+        "memory",
+        "video",
+        "transport"
+      ],
+      "profiles": [
+        {
+          "capacity_KiB": 256,
+          "text_profiles": 13,
+          "graphics_frames": 12,
+          "graphics_pixels": 2384000,
+          "host_transactions": 524602,
+          "transport_checks": 6
+        },
+        {
+          "capacity_KiB": 512,
+          "text_profiles": 14,
+          "graphics_frames": 24,
+          "graphics_pixels": 4560000,
+          "host_transactions": 1196881,
+          "transport_checks": 21
+        },
+        {
+          "capacity_KiB": 1024,
+          "text_profiles": 14,
+          "graphics_frames": 36,
+          "graphics_pixels": 6608000,
+          "host_transactions": 2245964,
+          "transport_checks": 36
+        }
+      ],
+      "total_text_profiles": 41,
+      "total_graphics_frames": 72,
+      "total_graphics_pixels": 13552000
+    },
+    "tools/test_options.py": {
+      "baseline": {
+        "text_profiles": 13,
+        "graphics_frames": 12,
+        "graphics_pixels": 2384000,
+        "parameters": {},
+        "compared_clock_cycles": 22093430,
+        "compared_output_bits": 129,
+        "mismatches": 0,
+        "reference_commit": "6d6241c9ea016c020a88f0cfcac8cbda8f896360",
+        "fixture_substitution": "PR2 bit 0 written as 1 in text profiles 11 and 12",
+        "reference_top": "pcs86_mister_video"
+      },
+      "rename": {
+        "text_profiles": 13,
+        "graphics_frames": 12,
+        "graphics_pixels": 2384000,
+        "parameters": {
+          "SHARED_RASTER": "1",
+          "SPLIT_ROW_CACHE": "1",
+          "WINDOW_RAM_DELAY": "1",
+          "PR1_ADDRESSING_ONLY": "1",
+          "PR0_SEVEN_BIT_OFFSET": "1",
+          "LOCKED_PR_READABLE": "1",
+          "RESET_PR5_STATUS": "4",
+          "TEXT_MDA": "1",
+          "REGISTERED_POSITION": "1",
+          "PRIME_BOTH_ROW_BANKS": "1",
+          "ROW_CACHE_RAM_STYLE": "\"M9K, no_rw_check\"",
+          "DOT_CLOCK_NUMERATOR": "5035",
+          "DOT_CLOCK_DENOMINATOR": "5664"
+        },
+        "compared_clock_cycles": 22253239,
+        "compared_output_bits": 129,
+        "mismatches": 0,
+        "reference_commit": "a9a7eaa02ae6ef6060cae08c495daa35613b8106",
+        "fixture_substitution": "PR2 bit 0 written as 1 in text profiles 11 and 12",
+        "reference_top": "pcs86_mister_video",
+        "reference_parameters": "the same"
+      },
+      "neutral": {
+        "text_profiles": 13,
+        "graphics_frames": 12,
+        "graphics_pixels": 2384000,
+        "parameters": {
+          "SHARED_RASTER": 1,
+          "SPLIT_ROW_CACHE": 1,
+          "WINDOW_RAM_DELAY": 1
+        },
+        "compared_clock_cycles": 22093430,
+        "compared_output_bits": 130,
+        "mismatches": 0
+      },
+      "control": {
+        "parameters": {
+          "REGISTERED_POSITION": 1
+        },
+        "mismatch_detected": true,
+        "first_mismatch_cycle": 68329
+      },
+      "registers": {
+        "default": {
+          "parameters": {},
+          "transactions": 706
+        },
+        "enabled": {
+          "parameters": {
+            "PR1_ADDRESSING_ONLY": 1,
+            "PR0_SEVEN_BIT_OFFSET": 1,
+            "LOCKED_PR_READABLE": 1,
+            "RESET_PR5_STATUS": 10
+          },
+          "transactions": 1213
+        }
+      },
+      "options": {
+        "text_profiles": 13,
+        "graphics_frames": 12,
+        "graphics_pixels": 2384000,
+        "parameters": {
+          "SHARED_RASTER": "1",
+          "SPLIT_ROW_CACHE": "1",
+          "WINDOW_RAM_DELAY": "1",
+          "PR1_ADDRESSING_ONLY": "1",
+          "PR0_SEVEN_BIT_OFFSET": "1",
+          "LOCKED_PR_READABLE": "1",
+          "RESET_PR5_STATUS": "4",
+          "TEXT_MDA": "1",
+          "REGISTERED_POSITION": "1",
+          "PRIME_BOTH_ROW_BANKS": "1",
+          "ROW_CACHE_RAM_STYLE": "\"M9K, no_rw_check\"",
+          "DOT_CLOCK_NUMERATOR": "5035",
+          "DOT_CLOCK_DENOMINATOR": "5664"
+        }
+      }
+    },
+    "tools/test_monitor_sense.py": "not run: the local Icarus Verilog 13.0 fails to start its compiler from this shell"
+  },
+  "result_files_sha256": {
+    "corr-r2-corrections/result.json": "980506eab824d26315f795825a8ca4137d75f96b778f0b8382dad948576de23e",
+    "corr-r2-profile/result.json": "4c01e599893045302d9c9ca82e24a3cc6a9e4825a9f3b49033cf57f29741dce6",
+    "corr-r2-elaboration/result.json": "202449cbd35e70de05441d598817047cc988239bc5f5bda313bdbadb38e6fe6d",
+    "corr-r2-options/result.json": "2c80b0c17e6daed0415e6825f8b3e2a696c90b9e33d0ee153bec116b23e0c981",
+    "corr-r2-capacity/result.json": "820a31b1125840414ffe3b4794a4699e5ddcebfff709c6d54a8912e5a657785d",
+    "corr-r2-monitor-lint/result.json": "1b0fd90583c649b082182ae8940e9fbc1b93900aa034b5f3da89c51547be1155"
+  },
+  "monitor_wrapper_elaboration": {
+    "note": "Both monitor wrappers changed with the corrections and no tool of the suite compiles them. They were elaborated with Verilator --lint-only using the same command as tools/test_monitor_sense.py. This is not the recorded tool run, and the sense vectors were not run; rtl/monitor/palim_pvga1a_monitor_sense.v is unchanged.",
+    "cases": [
+      {
+        "name": "profile256",
+        "wrapper": "rtl/monitor/palim_pvga1a_video.v",
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 43,
+        "wrapper_sha256": "4b779b06e6b48b78a1e43410c6ec3967e36998d3808fb72e9dbdd963c585bdb5",
+        "log_sha256": "eb7ac8caa7583be39b4ec44615448ae6a54022ca4c770ec71f9d750bee51859f"
+      },
+      {
+        "name": "scalable",
+        "wrapper": "rtl/monitor/palim_pvga1a_video_scalable.v",
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 43,
+        "wrapper_sha256": "278649ad3814b35823663d08ad6e54b3ba07c935fad59941f720d1869d6d1bef",
+        "log_sha256": "092cbf4c2a20d13c2a11a3cba9227d9cb01c1f3258c09d901b9ed61b1083d06d"
+      }
+    ]
+  },
+  "notes": [
+    "The baseline and rename lockstep jobs of test_options compare with commits older than the corrections and write PR2 bit 0 = 1 in text profiles 11 and 12; with that substitution there is no mismatch on 129 output bits.",
+    "The neutral job compares 130 output bits: rsp_unclaimed is included when the reference is the current source.",
+    "The only job with a non-zero exit code in test_options is the control simulation, which must detect a mismatch; in test_datasheet_corrections it is the simulation of the previous commit, where the eleven corrected checks must fail.",
+    "A first run of the suite (r1) stopped at a compiler error in the corrections step and at stale manifest hashes in the later steps; the manifests were refreshed and this record describes the complete second run (r2) on the final sources. No source changed after r2 started."
+  ],
+  "not_done": [
+    "tools/test_monitor_sense.py (Icarus Verilog not usable)",
+    "Verilator lint of the configurations other than the two monitor wrappers",
+    "Comparison of the simulation logs with those of the previous commit, other than the lockstep jobs",
+    "Synthesis, fit or timing of any configuration or option",
+    "Any test on a board or comparison with a real chip"
+  ],
+  "physical_hardware_validated": false,
+  "firmware_used": false
+}
